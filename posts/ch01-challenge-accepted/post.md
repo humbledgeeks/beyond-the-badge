@@ -28,7 +28,7 @@ Earlier this year, I started a blog series called "[Zero to VCAP](https://humble
 
 It was a journey that required a lot of time, studying, hands-on lab work and dedication. Along the way, I earned additional certifications and ultimately achieved one of my professional goals of [becoming a Broadcom Knight](https://humbledgeeks.com/i-became-a-broadcom-knight-heres-what-it-really-took/).
 
-Being awarded the Broadcom Knight was an incredible honor and something I'm extremely proud of.
+Being awarded the [Broadcom Knight](https://expert.broadcom.com/knights/1055) was an incredible honor and something I'm extremely proud of.
 
 But what happens after you've achieved a goal you've worked so hard towards?
 

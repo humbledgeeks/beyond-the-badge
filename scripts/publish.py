@@ -94,7 +94,8 @@ BLOCK = re.compile(
 
 def _list_items(list_html):
     items = re.findall(r"<li>(.*?)</li>", list_html, re.DOTALL)
-    return "".join(f"<!-- wp:list-item -->\n<li>{i.strip()}</li>\n<!-- /wp:list-item -->\n" for i in items)
+    # Same spacing the block editor writes when it saves, so a later comparison is exact.
+    return "\n\n".join(f"<!-- wp:list-item -->\n<li>{i.strip()}</li>\n<!-- /wp:list-item -->" for i in items)
 
 
 def to_blocks(body_html, media_ids):
