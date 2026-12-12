@@ -47,5 +47,5 @@ No wording of Allen's was changed in either file. One sentence was added to the 
 - [ ] Hero decisions made, original export in `hero/btb-ch01-hero.png`.
 - [x] WordPress draft created 2026-12-12: post 2738. Re-running the push updates it in place.
 - [ ] Allen reviews the draft in WordPress, sets the featured image, publishes.
-- [ ] Allen posts `linkedin.txt` with the hero image.
+- [x] Allen posted the LinkedIn announcement 2026-12-12: https://www.linkedin.com/feed/update/urn:li:activity:7537605228473327617/
 - [ ] Calendar and tracker updated with the live URL and dates.

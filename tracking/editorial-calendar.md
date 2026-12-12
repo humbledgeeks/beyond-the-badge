@@ -12,7 +12,7 @@ No software version or architecture is assumed here. Those get filled in as Alle
 
 | Ch | Date | Working title | Blog | LinkedIn | Study group topic |
 |---|---|---|---|---|---|
-| 1 | Dec 15, 2026 (published early, Dec 12) | Challenge Accepted!! | Published | Ready to post | Introductions and logistics |
+| 1 | Dec 15, 2026 (published early, Dec 12) | Challenge Accepted!! | Published | Posted | Introductions and logistics |
 | 2 | Dec 22, 2026 | The lab: infrastructure, architecture and VCF deployment planning | Planned (outline ready, needs Allen's lab details) | Planned | How would you design your VCF lab? |
 | 3 | Dec 29, 2026 | The certification roadmap: three exams and how I plan to study for them | Planned | Planned | Reading an exam guide and building a study plan |
 
@@ -58,7 +58,7 @@ Proposed exam window: VCAP-VCF VKS, week of April 19, 2027. Buffer: April 26 to 
 
 | Ch | Blog approved | WP draft id | Blog published | LinkedIn posted | Live URL |
 |---|---|---|---|---|---|
-| 1 | 2026-12-12 | 2738 | 2026-12-12 | | https://humbledgeeks.com/beyond-the-badge-chapter-1-challenge-accepted/ |
+| 1 | 2026-12-12 | 2738 | 2026-12-12 | [2026-12-12](https://www.linkedin.com/feed/update/urn:li:activity:7537605228473327617/) | https://humbledgeeks.com/beyond-the-badge-chapter-1-challenge-accepted/ |
 | 2 | | | | | |
 
 ## Bonus posts

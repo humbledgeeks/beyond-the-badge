@@ -37,7 +37,7 @@ Detail: [lab/](../lab)
 
 | Chapter | Date | Blog | LinkedIn | Hero | Study group topic |
 |---|---|---|---|---|---|
-| 1. Challenge Accepted!! | Published Dec 12, 2026 | [Live](https://humbledgeeks.com/beyond-the-badge-chapter-1-challenge-accepted/) (post 2738) | Ready to post | Set by Allen as the featured image | Drafted |
+| 1. Challenge Accepted!! | Published Dec 12, 2026 | [Live](https://humbledgeeks.com/beyond-the-badge-chapter-1-challenge-accepted/) (post 2738) | [Posted](https://www.linkedin.com/feed/update/urn:li:activity:7537605228473327617/) | Set by Allen as the featured image | Drafted |
 | 2. The lab | Dec 22, 2026 | Outline ready, needs lab details | Planned | Planned | Drafted |
 
 Full schedule: [editorial-calendar.md](editorial-calendar.md)
@@ -50,7 +50,7 @@ Full schedule: [editorial-calendar.md](editorial-calendar.md)
 | Platform | LinkedIn for the weekly topic, plus a weekly live call |
 | Call day, time and tool | Not decided |
 | First call | Not scheduled |
-| People who have expressed interest | 0 (announcement not posted yet) |
+| People who have expressed interest | 0 so far (announcement posted 2026-12-12) |
 | Topics people are asking about | None yet |
 
 ## Project setup
@@ -68,10 +68,11 @@ Full schedule: [editorial-calendar.md](editorial-calendar.md)
 - 2026-12-12: Project workspace created. Chapter 1 article and LinkedIn announcement formatted from Allen's drafts. Certification names and exam codes verified. Editorial calendar, study group framework and templates written.
 
 - 2026-12-12: Chapter 1 published on HumbledGeeks.com by Allen.
+- 2026-12-12: Chapter 1 LinkedIn announcement posted by Allen.
 
 ## In progress
 
-- Chapter 1 LinkedIn announcement: ready for Allen to post.
+- Study group: collecting interest from the Chapter 1 announcement.
 - Chapter 2 preparation.
 
 ## Next

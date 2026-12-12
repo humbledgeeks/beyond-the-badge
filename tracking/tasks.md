@@ -6,7 +6,7 @@ Last updated: 2026-12-12
 
 ### Chapter 1 (publishes Tuesday, December 15)
 
-- [ ] Post `linkedin.txt` on LinkedIn with the hero image.
+- [ ] Tell me who comments or messages about the study group, so interest can be tracked (names stay in the private file).
 - [ ] Answer the suggestions in `posts/ch01-challenge-accepted/notes.md`.
 - [ ] Hero image: decide the three open points in `branding/style-guide.md`, then drop the original export into `posts/ch01-challenge-accepted/hero/` as `btb-ch01-hero.png`.
 - [ ] LinkedIn profile URL, for the "reach out to me on LinkedIn" link.
@@ -36,5 +36,6 @@ Last updated: 2026-12-12
 - [x] 2026-12-12: Chapter 1 and LinkedIn announcement formatted from Allen's drafts.
 - [x] 2026-12-12: Chapter 1 pushed to WordPress as draft 2738 (new category "Beyond the Badge", three new tags).
 - [x] 2026-12-12: Chapter 1 published by Allen (post 2738), featured image set.
+- [x] 2026-12-12: Chapter 1 LinkedIn announcement posted by Allen.
 - [x] 2026-12-12: Public GitHub repository created and first commit pushed.
 - [x] 2026-12-12: Certification names, exam codes and retake policy verified against Broadcom.
