@@ -1,0 +1,45 @@
+🛡️ Beyond the Badge: A Knight's Journey
+
+Three VCAPs. One Deadline. Challenge Accepted!!
+
+Earlier this year, I documented my certification journey through a blog series called "Zero to VCAP." It was quite a journey and ultimately led to me becoming a Broadcom Knight, something I'm extremely proud of.
+
+Well, it's time for another challenge!
+
+My goal is to complete three additional VCAP certifications by May 1st, 2027.
+
+🎯 VCAP VCF Administrator
+🎯 VCAP VCF Operations
+🎯 VCAP VKS
+
+I've put in a lot of hard work to become a Broadcom Knight, and I'm certainly not going to give up now and let my Knight status lapse.
+
+Is it a tight timeline? Absolutely! But I've already been working hard towards these certifications, and I genuinely appreciate the challenge.
+
+So, where do I start?
+
+Back to the lab!
+
+I'll be completely redeploying the VMware Cloud Foundation stack in my HumbleGeeks Solutions lab and documenting the entire experience through my new blog series, "Beyond the Badge: A Knight's Journey."
+
+Just like with Zero to VCAP, I'll be sharing my deployments, configurations, study resources, troubleshooting experiences and lessons learned along the way.
+
+I plan on publishing a new blog article each week and sharing my progress here on LinkedIn.
+
+🤝 This time around, I'd also like to invite others to join me in forming a study group.
+
+Whether you're a fellow Broadcom Knight pursuing the same certifications, preparing for your first VCAP or simply looking to expand your knowledge of VMware Cloud Foundation, I'd love to have you join me.
+
+We all have different experiences and areas of expertise. Why not learn from one another, share our knowledge and help each other succeed?
+
+If you're interested in joining the study group, please leave a comment below or send me a direct message.
+
+For me, becoming a Broadcom Knight wasn't the finish line. It was another milestone in my professional journey.
+
+Technology never stops evolving, and neither should we.
+
+Let the next chapter begin!
+
+Challenge Accepted!! 💪
+
+#BeyondTheBadge #BroadcomKnights #VMware #VMwareCloudFoundation #VCF #VCAP #VKS #VMUG #HumbleGeeksSolutions #NeverStopLearning

@@ -1,0 +1,77 @@
+# Beyond the Badge study group
+
+Status: draft for Allen's review. The open items at the bottom need his decisions before the first call.
+
+## Why a study group
+
+No matter how much experience we have, there is always something we can learn from someone else. Some of us spend our days in compute and storage, others in networking, automation, operations or Kubernetes. The idea is to bring those experiences together.
+
+## Who it is for
+
+- Fellow Broadcom Knights working on the same certifications
+- Anyone preparing for a first VCAP
+- Anyone working on additional certifications
+- VMware professionals who want to know VMware Cloud Foundation better
+- Anyone who simply wants to learn
+
+You do not have to be a Broadcom Knight to take part.
+
+## How a week works
+
+| When | What |
+|---|---|
+| Tuesday | The new chapter goes live on HumbledGeeks.com, and the LinkedIn post carries that week's discussion topic |
+| During the week | Try the lab exercise, do the reading, post questions and findings in the LinkedIn comments |
+| Live call (day to be decided) | An informal call, about 45 to 60 minutes |
+
+## The weekly call
+
+It is a conversation, not a class.
+
+1. Wins and walls (10 minutes). What worked this week, what did not.
+2. This week's topic (20 to 25 minutes). Whoever knows the area best leads. That will often not be Allen.
+3. Lab show and tell (10 to 15 minutes). Someone shares a screen and walks through what they built or broke.
+4. Knowledge check (5 to 10 minutes). A few original questions, talked through together.
+5. Next week and who is taking what.
+
+## What each weekly topic includes
+
+Every chapter folder has a `study-group.md` with:
+
+- the discussion topic and questions
+- a practical lab exercise that works in a home lab, a nested lab or VMware Hands-on Labs
+- recommended reading from official documentation
+- a short knowledge check
+
+## Ground rules
+
+- **No exam dumps and no recalled exam questions.** Not shared, not asked for, not discussed. Knowledge checks are written from the official exam guides and product documentation.
+- **Nothing confidential.** No customer information, no employer internals, no partner program material.
+- **Every question is a good question.** People are at different stages. That is the point.
+- **Share what you can.** Notes, lab configurations, things that broke. Give credit when you use someone else's work.
+- **Hold each other accountable,** kindly.
+
+## Following along without training access
+
+Access to Broadcom's on demand training depends on your employer's relationship with Broadcom. The study group is built so that nobody needs it: the blog, the official exam guides, the product documentation and VMware Hands-on Labs are available to everyone.
+
+## Privacy
+
+Members' names, contact details and messages are not stored in this public repository. The public tracker only shows how many people are interested and which topics they are asking about.
+
+## Topic schedule
+
+The weekly topics follow the [editorial calendar](../tracking/editorial-calendar.md).
+
+| Week | Topic | File |
+|---|---|---|
+| Dec 15, 2026 | Introductions and logistics | [Chapter 1](../posts/ch01-challenge-accepted/study-group.md) |
+| Dec 22, 2026 | How would you design your VCF lab? | [Chapter 2](../posts/ch02-lab-foundation/study-group.md) |
+
+## Open items for Allen
+
+- [ ] Day and time of the weekly call, and the time zone to advertise.
+- [ ] Teams or Zoom.
+- [ ] How people sign up (comment or direct message on LinkedIn today; a simple form later if numbers grow).
+- [ ] Whether calls are recorded. Suggestion: no, so people speak freely.
+- [ ] Date of the first call. Suggestion: the first full week of January, after the holidays.

@@ -1,0 +1,7 @@
+Markdown>=3.5
+requests>=2.31
+python-dotenv>=1.0
+PyYAML>=6.0
+# Only for scripts/check_images.py (also needs: brew install tesseract)
+Pillow>=10.0
+pytesseract>=0.3

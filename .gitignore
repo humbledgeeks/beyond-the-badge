@@ -1,0 +1,25 @@
+# This repository is PUBLIC. Git history is permanent.
+
+# macOS
+.DS_Store
+._*
+
+# Secrets
+.env
+
+# Raw screenshot drops, never committed. Only reviewed files in images/ ship.
+**/_inbox/*
+!**/_inbox/.gitkeep
+
+# Study group names, contact details and DMs stay local.
+**/_private/*
+!**/_private/.gitkeep
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Publisher working files
+**/_preview.html
+**/.wp-media-map.json
