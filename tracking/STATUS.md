@@ -60,7 +60,7 @@ Full schedule: [editorial-calendar.md](editorial-calendar.md)
 | Local workspace | Done |
 | Blog publishing tool (drafts only) | Done, dry run tested |
 | WordPress credentials check | Done, working |
-| GitHub repository `humbledgeeks/beyond-the-badge` | Not created (waiting for Allen's OK) |
+| GitHub repository `humbledgeeks/beyond-the-badge` | Done, public, created 2026-12-12 |
 | Certification facts verified against Broadcom | Done, 2026-12-12 |
 
 ## Completed

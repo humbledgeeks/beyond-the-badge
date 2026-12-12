@@ -14,7 +14,6 @@ Last updated: 2026-12-12
 
 ### Project
 
-- [ ] OK to create the public GitHub repository and push.
 - [ ] Study group: pick the call day, time and tool (Teams or Zoom), and how people sign up.
 - [ ] Review the proposed exam windows in `certifications/roadmap.md`.
 - [ ] Confirm which credential "VCF Administrator Implementation" is on your transcript.
@@ -37,4 +36,5 @@ Last updated: 2026-12-12
 - [x] 2026-12-12: Workspace, publisher, templates, calendar, tracker and study group framework.
 - [x] 2026-12-12: Chapter 1 and LinkedIn announcement formatted from Allen's drafts.
 - [x] 2026-12-12: Chapter 1 pushed to WordPress as draft 2738 (new category "Beyond the Badge", three new tags).
+- [x] 2026-12-12: Public GitHub repository created and first commit pushed.
 - [x] 2026-12-12: Certification names, exam codes and retake policy verified against Broadcom.
