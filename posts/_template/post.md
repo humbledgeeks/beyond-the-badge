@@ -46,7 +46,3 @@ Opening paragraph. Where last week left off and what this chapter covers.
 ## What's Next?
 
 Technology never stops evolving, and neither should we.
-
-Allen Johnson<br>
-Broadcom Knight<br>
-HumbleGeeks Solutions

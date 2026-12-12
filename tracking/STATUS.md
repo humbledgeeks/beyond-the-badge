@@ -37,7 +37,7 @@ Detail: [lab/](../lab)
 
 | Chapter | Date | Blog | LinkedIn | Hero | Study group topic |
 |---|---|---|---|---|---|
-| 1. Challenge Accepted!! | Dec 15, 2026 | WordPress draft 2738, in review | In review | Waiting on original export and three decisions | Drafted |
+| 1. Challenge Accepted!! | Published Dec 12, 2026 | [Live](https://humbledgeeks.com/beyond-the-badge-chapter-1-challenge-accepted/) (post 2738) | Ready to post | Set by Allen as the featured image | Drafted |
 | 2. The lab | Dec 22, 2026 | Outline ready, needs lab details | Planned | Planned | Drafted |
 
 Full schedule: [editorial-calendar.md](editorial-calendar.md)
@@ -67,9 +67,11 @@ Full schedule: [editorial-calendar.md](editorial-calendar.md)
 
 - 2026-12-12: Project workspace created. Chapter 1 article and LinkedIn announcement formatted from Allen's drafts. Certification names and exam codes verified. Editorial calendar, study group framework and templates written.
 
+- 2026-12-12: Chapter 1 published on HumbledGeeks.com by Allen.
+
 ## In progress
 
-- Chapter 1 review in WordPress (draft 2738). Not published.
+- Chapter 1 LinkedIn announcement: ready for Allen to post.
 - Chapter 2 preparation.
 
 ## Next

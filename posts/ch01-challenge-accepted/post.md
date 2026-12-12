@@ -186,7 +186,3 @@ Technology never stops evolving, and neither should we.
 Three VCAPs. One Deadline.
 
 Challenge Accepted!! 🛡️
-
-Allen Johnson<br>
-Broadcom Knight<br>
-HumbleGeeks Solutions

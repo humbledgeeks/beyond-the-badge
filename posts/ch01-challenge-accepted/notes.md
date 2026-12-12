@@ -14,7 +14,7 @@ Formatting only:
 - Bullet characters became Markdown lists.
 - The "Author" and "Series" lines moved into the front matter.
 - Two links were added on words that were already there: "Zero to VCAP" (first mention) links to the series category, and "becoming a Broadcom Knight" links to the Knight post.
-- The three sign-off lines are kept together as one block.
+- The three sign-off lines were kept as one block. Allen removed the sign-off from the post in WordPress before publishing (2026-12-12), and `post.md` was updated to match.
 - 2026-12-12, at Allen's request: "Broadcom Knight" in "Being awarded the Broadcom Knight..." links to his Broadcom Knights directory profile (https://expert.broadcom.com/knights/1055).
 
 No wording of Allen's was changed in either file. One sentence was added to the article at his request (suggestion 2 below).

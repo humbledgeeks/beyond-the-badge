@@ -64,13 +64,7 @@ All content must sound like Allen wrote it.
 - Fix only real errors (typos, a wrong product name), and tell him what was fixed.
 - Any other wording change is offered as a marked suggestion in the chapter's `notes.md` for his yes or no. Never apply one silently.
 
-**Sign-off** (blog):
-
-```
-Allen Johnson
-Broadcom Knight
-HumbleGeeks Solutions
-```
+**No sign-off block on blog posts.** Allen removed the "Allen Johnson / Broadcom Knight / HumbleGeeks Solutions" lines from Chapter 1 before publishing (2026-12-12) and asked for them to be left off future chapters. A post ends on its last sentence.
 
 ## Folder structure
 
