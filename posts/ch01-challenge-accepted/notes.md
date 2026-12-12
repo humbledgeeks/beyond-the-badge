@@ -16,7 +16,7 @@ Formatting only:
 - Two links were added on words that were already there: "Zero to VCAP" (first mention) links to the series category, and "becoming a Broadcom Knight" links to the Knight post.
 - The three sign-off lines are kept together as one block.
 
-No wording was changed in either file.
+No wording of Allen's was changed in either file. One sentence was added to the article at his request (suggestion 2 below).
 
 ## Metadata chosen
 
@@ -29,7 +29,7 @@ No wording was changed in either file.
 ## Suggestions for Allen (yes or no on each, nothing applied)
 
 1. **Link "reach out to me on LinkedIn"** to your LinkedIn profile. Needs your profile URL.
-2. **GitHub repository line.** Add one sentence near the end of "What Will This Series Cover?", for example: "I'll also be keeping my notes, the certification roadmap and the study group material in a public GitHub repository." with a link. Only once the repository exists.
+2. **GitHub repository line.** APPLIED 2026-12-12 at Allen's request, as its own paragraph after "I'll be sharing actual configurations...". Original suggestion: Add one sentence near the end of "What Will This Series Cover?", for example: "I'll also be keeping my notes, the certification roadmap and the study group material in a public GitHub repository." with a link. Only once the repository exists.
 3. **Blog link on the LinkedIn announcement.** Either a last line before the hashtags ("Read Chapter 1 on HumbledGeeks.com" plus the URL) or the URL as the first comment. Many people put the link in the first comment because they find posts without an outside link get more reach. Your call.
 4. **Zero to VCAP category.** Chapter 1 is filed under "Beyond the Badge" and "Certifications" only. Say so if you also want it under "Zero to VCAP" so followers of the old series see it.
 

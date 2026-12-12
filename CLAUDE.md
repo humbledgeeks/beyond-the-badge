@@ -155,6 +155,8 @@ python scripts/publish.py posts/chNN-<slug> --push         # create or update th
 - Code inside a Markdown blockquote does not convert. Keep code fences at the top level.
 - WordPress will not accept SVG uploads. Render diagrams to PNG first.
 - The site has duplicate category names under different parents. The publisher matches top-level categories only.
+- Series titles are long enough to wrap. The publisher joins "Chapter" and its number with a non-breaking space so the title never splits between them. Write titles in `post.md` with a normal space.
+- If Allen has the post open in the WordPress editor during a push, he needs to reload the editor afterwards. Before any re-push, check that the WordPress content still matches the local source so his edits are not overwritten.
 
 ## LinkedIn
 

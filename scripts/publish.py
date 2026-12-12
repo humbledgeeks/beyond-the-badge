@@ -69,6 +69,12 @@ def read_post(post_dir):
     return meta, body.strip()
 
 
+def wp_title(title):
+    """Join "Chapter" to its number with a non-breaking space, so a long title
+    never wraps as "... | Chapter" / "1: ..." in the editor or on the site."""
+    return re.sub(r"\bChapter (\d+)", "Chapter \\1", title)
+
+
 # ---------------------------------------------------------------------------
 # Markdown -> Gutenberg blocks
 # ---------------------------------------------------------------------------
@@ -237,7 +243,7 @@ def push(post_dir, meta, body_md):
     body_md, media_ids = upload_images(s, api, post_dir, body_md)
     _, blocks = render(body_md, media_ids)
     payload = {
-        "title": meta["title"],
+        "title": wp_title(meta["title"]),
         "content": blocks,
         "excerpt": meta["description"],
         "tags": resolve_terms(s, api, "tags", meta["tags"]),

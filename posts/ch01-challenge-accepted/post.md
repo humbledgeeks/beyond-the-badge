@@ -101,6 +101,8 @@ Some of the topics I plan on covering include:
 
 I'll be sharing actual configurations, screenshots, deployment decisions and troubleshooting steps from my lab.
 
+I'll also be keeping my notes, the certification roadmap and the study group material in a [public GitHub repository](https://github.com/humbledgeeks/beyond-the-badge).
+
 I also want to explain why I'm making certain design decisions rather than simply documenting which buttons to click.
 
 Understanding why something is configured a particular way is just as important as knowing how to configure it.
