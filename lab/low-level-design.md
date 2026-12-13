@@ -18,11 +18,11 @@ Editable source: [diagrams/physical-network-topology.drawio](diagrams/physical-n
 
 | From | To | Links | Bundling | Status |
 |---|---|---|---|---|
-| Meraki MS425-32 (SW1) | Meraki MS425-32 (SW2) | 4 x 10 GbE | Stacking or interconnect method to verify | Open |
-| SW1 | FI-A | 2 x 10 GbE | Part of the LACP group to FI-A | Confirmed |
-| SW2 | FI-A | 2 x 10 GbE | Part of the LACP group to FI-A | Confirmed |
-| SW1 | FI-B | 2 x 10 GbE | Part of the LACP group to FI-B | Confirmed |
-| SW2 | FI-B | 2 x 10 GbE | Part of the LACP group to FI-B | Confirmed |
+| Meraki MS425-32 (SW1) | Meraki MS425-32 (SW2) | 2 x 40 Gb | Stack ports | Per the 2026-10-03 record |
+| SW1 | FI-A | 1 x 10 GbE | Part of the LACP group to FI-A | Per the 2026-10-03 record |
+| SW2 | FI-A | 1 x 10 GbE | Part of the LACP group to FI-A | Per the 2026-10-03 record |
+| SW1 | FI-B | 1 x 10 GbE | Part of the LACP group to FI-B | Per the 2026-10-03 record |
+| SW2 | FI-B | 1 x 10 GbE | Part of the LACP group to FI-B | Per the 2026-10-03 record |
 | FI-A | UCS 5108 chassis | 2 x 10 GbE | Fabric A | Confirmed |
 | FI-B | UCS 5108 chassis | 2 x 10 GbE | Fabric B | Confirmed |
 | ASA A30 Node 1 | FI-A | 2 x Fibre Channel | Direct attach, no FC switch | Confirmed, failover to verify |
@@ -36,7 +36,9 @@ Editable source: [diagrams/physical-network-topology.drawio](diagrams/physical-n
 
 ![Meraki to fabric interconnect detail](diagrams/meraki-fi-detail.png)
 
-Each MS425-32 contributes two 10 GbE links to each fabric interconnect. That gives two independent cross-stack LACP groups, one per FI, with four links in each.
+Each MS425-32 contributes one 10 GbE link to each fabric interconnect. That gives two independent cross-stack LACP groups, one per FI, with two links in each. The two switches are joined by two 40 Gb stack ports.
+
+**Source, 2026-12-12.** The link counts come from the lab network record of 2026-10-03 (neighbor discovery and port status on both switches). The handoff and the supplied drawing said two links from each switch to each FI and a four-link 10 GbE interconnect. Allen decided on 2026-12-12 that the article, the drawing and these documents match the record. The record is ten weeks old, was not re-checked on the live switches, and carries no aggregation data, so the LACP grouping rests on Allen's statement.
 
 Because every group has links from both switches, either MS425-32 can be lost without taking a fabric interconnect off the network.
 
@@ -87,7 +89,7 @@ Allen's originals are kept untouched in `posts/ch02-lab-foundation/_inbox/`.
 
 1. Cable endpoints and port numbers at both ends of every link.
 2. Link speeds. The published workload domain post calls the FI uplinks "40 Gb aggregates".
-3. How the two MS425-32 switches are joined. The published Supervisor post describes the pair as a switch stack. The supplied drawing shows a four-link stack interconnect.
+3. How the two MS425-32 switches are joined. Settled on 2026-12-12 from the 2026-10-03 record: two 40 Gb stack ports. Worth a look in the Meraki dashboard during the teardown review, with the LACP configuration.
 4. Real port-channel IDs, if they are ever to replace the illustrative ones.
 5. ASA A30 path availability and failover.
 6. Where the Meraki MX sits, and whether it belongs on the drawing.

@@ -22,7 +22,7 @@ hero: hero/btb-ch02-hero.png
 wp_id: 2747
 ---
 
-<!-- Approved by Allen 2026-12-12. Pushed to WordPress as a draft (post 2747). Publishing on 2026-12-15 is Allen's step. -->
+<!-- Approved by Allen 2026-12-12. Pushed to WordPress as a draft (post 2747). Link counts in the Networking section and on the topology drawing changed afterwards to match the lab network record of 2026-10-03 (Allen, 2026-12-12) and pushed to the draft the same day. Publishing on 2026-12-15 is Allen's step. -->
 
 ## Where We Left Off
 
@@ -66,7 +66,7 @@ But this is my lab, and it's for learning.
 
 Upstream of the fabric interconnects is a pair of Cisco Meraki MS425-32 switches.
 
-Each switch has two 10 GbE connections to FI-A and two 10 GbE connections to FI-B. That gives each fabric interconnect its own four-link, cross-stack LACP port channel.
+Each switch has one 10 GbE connection to FI-A and one 10 GbE connection to FI-B. That gives each fabric interconnect its own two-link, cross-stack LACP port channel.
 
 ![Physical network topology of the HumbleGeeks Solutions lab, showing two Cisco Meraki MS425-32 switches, two Cisco UCS 6332-16UP fabric interconnects, the UCS 5108 chassis, a NetApp ASA A30 and a NetApp AFF A300](images/btb-ch02-01-physical-network-topology.png)
 

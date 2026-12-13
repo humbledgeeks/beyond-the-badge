@@ -11,6 +11,7 @@ This is a dedicated learning and demonstration environment. It is not a supporte
 | [low-level-design.md](low-level-design.md) | Low-level design: physical connectivity, link by link |
 | [network.md](network.md) | VLAN and IP addressing inventory |
 | [diagrams/](diagrams/) | Editable Draw.io sources and exports of the architecture drawings |
+| [teardown-plan.md](teardown-plan.md) | What to capture before the teardown, the screenshot list, reuse checks and the proposed order of work |
 | [deployment-log.md](deployment-log.md) | What was deployed, when, and how it went |
 | [issues.md](issues.md) | Problems hit along the way and how they were resolved |
 

@@ -14,6 +14,16 @@ Chapter 1 promised this: "I'll cover the underlying infrastructure, compute, net
 
 **Approved by Allen on 2026-12-12.** Pushed the same day as WordPress draft 2747 (`https://humbledgeeks.com/?p=2747`), checked after the push: status draft, slug as planned, two categories, eight tags, two images loading, no featured image set (that is Allen's step). Publishing on Tuesday 2026-12-15 and the LinkedIn post are his.
 
+**Raised after approval, 2026-12-12, before publication:** a lab network record of 2026-10-03 shows one 10 GbE link from each MS425-32 to each fabric interconnect (two per FI, not four), and the two switches joined by two 40 Gb stack ports (not a four-link 10 GbE interconnect). The approved article and topology drawing said two links per switch per FI.
+
+**Decided by Allen, 2026-12-12: "match what the October 3rd says".** Changed the same day:
+
+- Article, Networking section, one paragraph. Was: "Each switch has two 10 GbE connections to FI-A and two 10 GbE connections to FI-B. That gives each fabric interconnect its own four-link, cross-stack LACP port channel." Now: "Each switch has one 10 GbE connection to FI-A and one 10 GbE connection to FI-B. That gives each fabric interconnect its own two-link, cross-stack LACP port channel." Only the counts changed.
+- Topology drawing, publication copy only (the originals in `_inbox/` are untouched): one cable removed from each of the four switch to FI pairs, the stack interconnect drawn as two lines, and nine labels changed (stack interconnect to 2 x 40 GbE; Po 100 and Po 101 to 2 x 10 GbE, 1 per switch, in the callouts, the summary table and the key notes; the legend).
+- The LinkedIn post did not mention link counts and is unchanged.
+- Not re-checked on the live switches. The record is ten weeks old and has no aggregation data, so "LACP" stays as Allen stated it.
+- Pushed to WordPress draft 2747 on 2026-12-12 with Allen's OK ("Yes, push draft"). Checked after the push: status draft, slug, categories, tags and featured image unchanged, the new sentence in place, both images loading. The earlier topology upload, with the old link counts, is still in the WordPress media library; no post uses it, and removing it is Allen's call.
+
 **Image scope (Allen, 2026-12-12):** the hero image, the physical network topology and the logical architecture drawing. No configuration screenshots in this chapter; those start with the deployment chapters.
 
 **Final pass changes:** one sentence removed ("But this is my lab, and I'm working with what I have."), because "But this is my lab, and it's for learning." follows a few paragraphs later and that one is Allen's. The LinkedIn post now names the design questions and carries the expected article URL, which is only right if the slug is not changed when publishing.
@@ -52,7 +62,7 @@ Allen reviewed the first preview, liked the direction and asked for the conversa
 
 - Inventory: done. Allen checked UCS Manager on 2026-12-12 and it matches the article and both drawings (seven B200 M4, one B200 M5, 3,584 GB).
 - VLAN table (IDs and purposes): approved for publication by Allen, 2026-12-12. VLAN 22 is described in the table as "LabBuilder (lab automation)", from Allen's "LabBuilder is my lab automation VLAN" (2026-12-12).
-- On the drawings: cable endpoints, link speeds and how the switches are joined ("Meraki Stack", "Stack Interconnect 4 x 10 GbE"). The port-channel IDs stay on the topology drawing (Allen, 2026-12-12), and the article says they are illustrative.
+- On the drawings: cable endpoints and link speeds. The link counts and the stack interconnect now follow the 2026-10-03 record (see the draft status above). The port-channel IDs stay on the topology drawing (Allen, 2026-12-12), and the article says they are illustrative.
 - "DC3" stays on the drawings (Allen, 2026-12-12). The internet provider's name was removed from the publication copy of the logical drawing (Allen, 2026-12-12).
 - Links to check in a browser: Chapter 1, the FlexPod post, the Supervisor post, KB 318697, the VCF 9.1.2 announcement. The FlexPod and Supervisor posts were opened on 2026-12-12.
 
@@ -81,7 +91,7 @@ Sources for everything below: Allen's handoff of 2026-12-12 (`_inbox/response-to
 - The physical hardware is unchanged. This is a lab, not a supported production reference architecture.
 - FlexPod style: one Cisco UCS 5108 chassis with eight blades: seven B200 M4 and one B200 M5. Four blades have 512 GB and four have 384 GB, 3,584 GB in total. Two Cisco UCS 6332-16UP fabric interconnects. Two 10 GbE chassis links per fabric. (Allen corrected the blade mix and memory on 2026-12-12. The supplied drawings still show eight M4 with 384 GB each.)
 - VCF deploys on these blades with a CPU support warning. Allen's position: yes, the warning is there, and this is his lab and it is for learning. Say it that plainly. Never present the hardware as supported.
-- Meraki upstream. No Juniper. Two MS425-32. Each gives two 10 GbE links to each FI: two independent cross-stack LACP groups, four links per FI.
+- Meraki upstream. No Juniper. Two MS425-32. Each gives one 10 GbE link to each FI: two independent cross-stack LACP groups, two links per FI. The switches are joined by two 40 Gb stack ports. (The handoff said two links per switch per FI. Changed on 2026-12-12 to match the lab network record of 2026-10-03, at Allen's direction.)
 - NetApp ASA A30: Node 1 with two FC links direct to FI-A, Node 2 with two direct to FI-B. No external FC switch.
 - NetApp AFF A300: each node has one 10 GbE link to each Meraki switch, with its own LACP interface group.
 - DC1 and DC2: Windows Server 2025, humbledgeeks.com, AD-integrated DNS, on independent ESXi hosts outside VCF. They stay up during the teardown.

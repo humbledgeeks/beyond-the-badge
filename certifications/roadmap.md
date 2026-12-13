@@ -63,9 +63,29 @@ The lab design is still a proposal. See [lab/design.md](../lab/design.md).
 
 | Exam | What the proposed lab gives hands-on time with | Gap to cover another way |
 |---|---|---|
-| VCAP-VCF Administrator | Management and workload domains, VMFS over Fibre Channel, NFS, NSX, VCF Automation, Supervisor and VKS, VCF Operations | Possibly vSAN. The proposed design uses external storage only. To check against the storage objectives when the objective titles are copied in from the exam guide. |
-| VCAP-VCF Operations | VCF Operations against a two domain environment | None identified yet |
-| VCAP-VCF VKS | Supervisor and VKS in the workload domain, with NSX | None identified yet |
+| VCAP-VCF Administrator | Management and workload domains, VMFS over Fibre Channel, NFS, NSX, VCF Automation, Supervisor and VKS, VCF Operations | **vSAN.** Eight of the 60 objectives are vSAN (4.1, 4.2, 4.4 to 4.9: deploy a vSAN cluster and a stretched cluster, capacity sharing and storage clusters, encryption, data protection, Day 2 tasks, storage policies). The proposed design has no vSAN. Also NSX Federation (4.48, process steps only). Per-objective table in [vcap-vcf-administrator.md](vcap-vcf-administrator.md). |
+| VCAP-VCF Operations | VCF Operations against a two domain environment | Not mapped per objective yet. The exam guide lists detailed tasks under each objective; those still need to be copied in and checked. |
+| VCAP-VCF VKS | Supervisor and VKS in the workload domain, with NSX | Zones (one workload cluster in the plan), the vDS and Avi options, service mesh, Velero with external object storage, air-gapped content libraries. Per-objective table in [vcap-vcf-vks.md](vcap-vcf-vks.md). |
+
+### Decision needed: hands-on vSAN for the Administrator exam
+
+The storage objectives in the Administrator exam are almost entirely vSAN, and the proposed lab uses the NetApp arrays for everything. Options, none chosen:
+
+| Option | What it gives | Cost |
+|---|---|---|
+| Study only | Covers the objectives from the Storage Advanced Configuration course and the documentation | No hands-on time for 8 objectives |
+| A nested vSAN cluster inside the lab | Hands-on with vSAN cluster deployment, policies, encryption and Day 2 tasks, possibly a stretched cluster | Resources and time. Nested is not how a real cluster is built |
+| vSAN on the blades | Real hardware | Depends on local disks in the blades, which is not confirmed. Changes the storage design |
+
+Allen holds VCAP-VCF Storage (June 2026), so some of this is already familiar ground. His call.
+
+### VCF 9.0 against 9.1.2
+
+All three exam guides are dated November 2026 and say the content is based on VCF 9. The Administrator guide's reference list names VMware Cloud Foundation 9.0. No difference between 9.0 and 9.1.2 is recorded here yet. Each one is added, with its source, when a chapter runs into it. Nothing goes in this list from memory.
+
+| Area | VCF 9.0 (exams) | VCF 9.1.2 (lab) | Source | Chapter |
+|---|---|---|---|---|
+| | | | | |
 
 ## Public wording
 

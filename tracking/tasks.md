@@ -2,6 +2,25 @@
 
 Last updated: 2026-12-12
 
+## Next two weeks (December 12 to 26, 2026)
+
+Rhythm: publish on Tuesday, final review on Monday, stay one or two chapters ahead. In priority order.
+
+| When | Who | What |
+|---|---|---|
+| Mon Dec 14 | Allen | Last look at the Chapter 2 draft in WordPress, set the featured image |
+| Tue Dec 15 | Allen | Publish Chapter 2, post to LinkedIn |
+| By Wed Dec 16 | Assistant | Pre-teardown capture list: what to document, export, back up and screenshot. Chapter 3 first draft with marked gaps, LinkedIn post, Discord announcement, study group topic |
+| Dec 16 to 20 | Allen | Answer the Chapter 3 questions (`posts/ch03-certification-roadmap/notes.md`). Decide on vSAN. Capture and export from the existing environment. Chapter 3 hero |
+| By Fri Dec 18 | Assistant | Chapter 3 second draft and preview. Teardown and redeployment plan in `lab/`. Chapter 4 outline and screenshot checklist. Operations exam mapped per objective |
+| Mon Dec 21 | Allen | Final review and approval of Chapter 3. Assistant pushes the WordPress draft |
+| Tue Dec 22 | Allen | Publish Chapter 3 |
+| Dec 22 to 26 | Allen | Tear down the existing VCF environment, once everything on the capture list is done. Notes and screenshots as he goes |
+| By Sat Dec 26 | Assistant | Chapter 4 draft from Allen's notes. Chapter 5 (management domain) screenshot checklist and prerequisite list, including VCF 9.1.2 requirements against the hardware |
+| Mon Dec 28, Tue Dec 29 | Allen | Review, then publish Chapter 4 |
+
+Needed from Allen before the management domain can be deployed (Chapter 5, January 5): which blades go to each domain, hostnames and the IP plan, the NTP source, the boot method, NSX and Edge sizing, and the BGP check against the Meraki infrastructure. These are listed under "Design and inventory" below.
+
 ## Waiting on Allen
 
 A printable version of this list, with the answers already received, is in `tracking/what-i-need-from-allen.pdf` (as of 2026-12-12, third edition). That file is local only and is not in the repository.
@@ -11,6 +30,8 @@ A printable version of this list, with the answers already received, is in `trac
 Second draft 2026-12-12 (`post.md`, `linkedin.txt`), with Allen's reasoning, lessons and two of his drawings. Blocking approval and the WordPress push:
 
 - [x] Chapter 2 article and LinkedIn post approved by Allen, 2026-12-12. WordPress draft created (post 2747).
+- [x] Link counts: Allen decided on 2026-12-12 to match the October 3 record. Article and topology drawing corrected (one 10 GbE link from each MS425-32 to each FI, 2 x 40 Gb stack between the switches).
+- [x] Corrected article and drawing pushed to WordPress draft 2747, 2026-12-12, with Allen's OK.
 - [ ] In WordPress: set the hero as the featured image, look the draft over in the editor, publish on Tuesday, December 15, 2026 (moved up from December 22 by Allen).
 - [ ] After it is live: post `linkedin.txt` with the hero image, and confirm the link in it matches the live address.
 - [x] UCS Manager check, 2026-12-12: it matches. Slot 1 is the B200 M5; 512 GB in slots 1, 4, 5 and 6; 384 GB in slots 2, 3, 7 and 8.
@@ -21,8 +42,8 @@ Second draft 2026-12-12 (`post.md`, `linkedin.txt`), with Allen's reasoning, les
 Design and inventory:
 
 - [ ] ASA A30: the result of the path availability and failover check.
-- [ ] FI uplinks: four 10 GbE per FI (handoff and drawing) against "40 Gb aggregates" (published post).
-- [ ] How the two MS425-32 switches are joined. The drawing shows a stack with a four-link interconnect.
+- [ ] FI uplinks: two 10 GbE per FI (October 3 record, now in the article and drawing) against "40 Gb aggregates" (published post). To look at in the Meraki dashboard during the teardown review, with the LACP configuration.
+- [x] How the two MS425-32 switches are joined: two 40 Gb stack ports, per the October 3 record (Allen, 2026-12-12).
 - [ ] The Meraki MX: still the gateway, and should it be on the drawings?
 - [ ] MS350-48 switches: confirm both are still in the lab.
 - [ ] VLANs 13, 14 and 32: purpose in the new build. 
@@ -40,6 +61,24 @@ Material (everything goes into `posts/ch02-lab-foundation/_inbox/`):
 - [x] Drawings, 2026-12-12: keep "DC3" and keep the illustrative port-channel IDs.
 - [x] Logical drawing, 2026-12-12: internet provider's name removed from the publication copy.
 
+### Chapter 3: the certification roadmap (Tuesday, December 22)
+
+Outline, verified facts and the questions are in `posts/ch03-certification-roadmap/notes.md`.
+
+- [ ] The published title.
+- [ ] Why this order of exams, in your words.
+- [ ] How you plan to study: courses you have access to, hours a week, what worked for VCAP Storage.
+- [ ] vSAN: eight of the 60 Administrator objectives are vSAN and the proposed lab has none. Study only, a nested vSAN cluster, or something else? Options in `certifications/roadmap.md`.
+- [ ] Exam windows: approve, change, or keep them out of the article.
+- [ ] Chapter 3 hero. Concept: The Path.
+
+### Teardown (Chapter 4, Tuesday, December 29)
+
+- [ ] Read `lab/teardown-plan.md`: the capture list and the 28 screenshots.
+- [ ] When you intend to start the teardown.
+- [ ] What is running today: the records suggest the management domain was redeployed in October and the workload domain has been down since. Confirm.
+- [ ] Anything running on the eight blades or the VCF datastores that has to survive. The records show two utility virtual machines placed on the workload domain in August. Confirm where they are, and that the domain controllers never moved.
+
 ### Chapter 1 follow ups (live since December 12)
 
 All five are still pending Allen's confirmation. Nothing on the live post changes without it.
@@ -53,8 +92,9 @@ All five are still pending Allen's confirmation. Nothing on the live post change
 ### Project
 
 - [ ] Hero images: approve or change the three recommendations in `branding/style-guide.md`.
-- [ ] Publishing day: confirm Tuesday.
-- [ ] Calendar: Chapter 2 moved up to December 15. Do Chapter 3 (December 29) and the rest come forward a week as well?
+- [x] Publishing day, 2026-12-12: Tuesday, with Monday for final review and approval.
+- [x] Calendar, 2026-12-12: Chapter 2 moved up to December 15, and Chapters 3 to 20 moved one week earlier (Chapter 3 on December 22, Chapter 20 on April 20).
+- [ ] Calendar: the closing chapter (April 20) now comes before the proposed VKS exam window (week of April 19) and its retake buffer. Keep it there, or use the free April 27 week for it? The proposed exam windows were not moved.
 - [ ] Study group: day, time and time zone, platform, whether sessions are recorded, date of the first session, sign-up workflow, and how people join the Discord channel.
 - [ ] Tell me who comments or messages about the study group, so interest can be tracked (names stay in the private file).
 - [ ] Approve or change the proposed exam windows in `certifications/roadmap.md`.
@@ -65,11 +105,15 @@ All five are still pending Allen's confirmation. Nothing on the live post change
 - [x] Chapter 2: review applied, images placed, WordPress draft pushed 2026-12-12 (post 2747).
 - [ ] Chapter 2: once Allen has published, record the live date and address in the calendar and tracker.
 - [ ] Check VCF 9.1.2 deployment requirements against the lab hardware (memory and storage). CPU support is settled: the warning is accepted for a lab.
-- [ ] Copy the objective titles from the Administrator and VKS exam guides into the study progress tables, then check the storage objectives against the proposed design.
+- [x] 2026-12-12: Administrator (60) and VKS (33) objective titles copied from the exam guides, each mapped to the proposed lab. Finding: eight Administrator objectives are vSAN.
+- [ ] Map the Operations exam per objective, including the detailed tasks the guide lists under each one.
+- [ ] Research recommended training and study resources beyond the course names in the exam guides (official documentation paths, Hands-on Labs).
+- [x] 2026-12-12: Teardown and redeployment plan, capture list and screenshot list drafted in `lab/teardown-plan.md`, from a review of the Zero to VCAP documentation and the lab records. Not checked against the live systems.
+- [ ] Write the teardown method itself from the official documentation, once Allen confirms what is running today.
 - [ ] Verify and add the official VCF design and planning documentation links for the Chapter 2 study group topic.
 - [ ] Recheck exam codes on Broadcom's pages on the day anything is published.
 - [ ] Move subnets, addresses and hostnames from `lab/_private/` into the public lab documents once Allen approves them.
-- [ ] Draft Chapter 3 (certification roadmap article).
+- [ ] Draft Chapter 3 (certification roadmap article). Folder, outline, facts and questions created 2026-12-12.
 - [ ] Chapter 4 (teardown): give Allen the list of screenshots to capture before he starts tearing the environment down. Standing rule from 2026-12-12: a screenshot list before every technical chapter.
 
 ## Done

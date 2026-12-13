@@ -75,6 +75,7 @@ posts/chNN-<slug>/      one folder per weekly chapter
   hero/                 hero image and concept.md
   post.md               the blog article, with front matter
   linkedin.txt          the LinkedIn post, plain text, ready to copy and paste
+  discord.txt           the Discord announcement for the study group channel, plain text
   study-group.md        that week's discussion topic, lab exercise, reading, knowledge check
   notes.md              lab notes, ground truth, open questions, suggestions for Allen
 posts/_template/        copy this to start a chapter
@@ -108,15 +109,19 @@ Categories on every chapter: `Beyond the Badge` and `Certifications`. Tags are c
 
 Each Tuesday chapter goes through these steps. Do not skip the review steps.
 
+**Rhythm (Allen, 2026-12-12):** Tuesday is publishing day. Monday is reserved for his final review and approval, so everything for a chapter is in front of him before Monday. Stay one or two chapters ahead of the schedule: while one chapter is being published, the next one is drafted and the one after has its screenshot list and outline.
+
+**What is prepared for every upcoming chapter:** the blog article, the hero image concept, the LinkedIn post, the Discord announcement, the technical screenshot checklist, supporting documentation (in `lab/` or `certifications/`), the certification objectives the chapter covers, and the questions that need Allen's input.
+
 1. Review last week's progress in `tracking/STATUS.md`.
 2. Confirm this week's topic against `tracking/editorial-calendar.md`. If the lab went somewhere else, the calendar changes, not the story.
 3. Gather Allen's lab notes (`notes.md`) and screenshots (`_inbox/`). For a technical chapter, the screenshot list went to him before the work started (see "Screenshot workflow").
 4. Research and validate the technical content against official Broadcom and VMware documentation. Keep the source links.
 5. Prepare the blog article (`post.md`).
-6. Prepare the LinkedIn post (`linkedin.txt`).
+6. Prepare the LinkedIn post (`linkedin.txt`) and the Discord announcement (`discord.txt`).
 7. Prepare the hero concept (`hero/concept.md`).
-8. Prepare the study group topic (`study-group.md`).
-9. Present everything to Allen for review and approval.
+8. Prepare the study group topic (`study-group.md`), and record in `notes.md` the certification objectives the chapter covers and the questions for Allen.
+9. Present everything to Allen for review and approval, before Monday.
 10. After approval: push the WordPress draft, then update the calendar and tracker.
 
 ## Screenshot workflow
@@ -162,6 +167,13 @@ python scripts/publish.py posts/chNN-<slug> --push         # create or update th
 - The first two lines carry the hook, since LinkedIn truncates after them.
 - Hashtags only at the bottom. `#BeyondTheBadge` always.
 - Allen posts it himself. Nothing is posted to LinkedIn on his behalf.
+
+## Discord
+
+- `discord.txt` is the announcement for the study group channel (VCP-VCF-StudyGroup). Part of every chapter from Chapter 3 on (Allen, 2026-12-12). Chapter 2 had none, by his choice.
+- Shorter than the LinkedIn post and aimed at the discussion: what the chapter covers, the week's topic, two or three questions from `study-group.md`, and the link.
+- Plain text, no hashtags. Nothing about call days or times until Allen has decided them.
+- Allen posts it himself.
 
 ## Approval gates
 

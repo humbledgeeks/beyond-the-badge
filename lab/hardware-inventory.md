@@ -28,8 +28,8 @@ Labels are explained in [README.md](README.md).
 | Access switches | 2 x Cisco Meraki MS350-48 | Previously documented. Allen asked for the inventory to be reconciled. Matches the published workload domain post. |
 | MS350-24X | Left off the lab drawings at Allen's request | Confirmed (omit). It still appears on the supplied logical drawing. |
 | Juniper | None in the lab topology | Confirmed |
-| Links between the MS425-32 switches | Four 10 GbE links, as drawn | Open. Allen asked for the actual stacking or interconnect method to be verified. |
-| Uplinks to the fabric interconnects | Each MS425-32 gives two 10 GbE links to each FI. Two independent cross-stack LACP groups, four links per FI. | Confirmed by Allen. See open item 3. |
+| Links between the MS425-32 switches | Two 40 Gb stack ports | Per the lab network record of 2026-10-03. Allen decided on 2026-12-12 that the article, drawing and documents match that record. Not re-checked on the live switches since. |
+| Uplinks to the fabric interconnects | Each MS425-32 gives one 10 GbE link to each FI. Two independent cross-stack LACP groups, two links per FI. | Link count per the lab network record of 2026-10-03 (Allen, 2026-12-12: match that record). It replaces the four links per FI in the handoff and the supplied drawing. The LACP grouping is Allen's statement; the record carries no aggregation data. |
 | Gateway and firewall | A Meraki MX was the layer 3 gateway in the previous build | Open. It is not on the supplied drawings. See open item 4. |
 
 ## Storage

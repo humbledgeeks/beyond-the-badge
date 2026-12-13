@@ -21,7 +21,7 @@ Detail: [certifications/roadmap.md](../certifications/roadmap.md)
 |---|---|---|
 | Hardware inventory | In progress | Handoff received 2026-12-12. Blade mix, memory and NFS VLAN confirmed. Open: CPU models, boot method, a few cabling checks. See [hardware-inventory.md](../lab/hardware-inventory.md). |
 | Design and deployment planning | In progress | Target VCF 9.1.2 confirmed. Design proposed, not validated. Chapter 2. |
-| Teardown of the existing VCF environment | Planned | Not started |
+| Teardown of the existing VCF environment | Planned | Not started. Capture list and plan drafted 2026-12-12 in [teardown-plan.md](../lab/teardown-plan.md). |
 | Hardware and infrastructure preparation | Planned | |
 | Management domain | Planned | |
 | Workload domain | Planned | |
@@ -40,6 +40,8 @@ Detail: [lab/](../lab)
 |---|---|---|---|---|---|
 | 1. Challenge Accepted!! | Published Dec 12, 2026 | [Live](https://humbledgeeks.com/beyond-the-badge-chapter-1-challenge-accepted/) (post 2738) | [Posted](https://www.linkedin.com/feed/update/urn:li:activity:7537605228473327617/) | Set by Allen as the featured image | Drafted |
 | 2. Back to the Lab: Building the Foundation | Dec 15, 2026 | Approved. WordPress draft (post 2747). | Approved | Approved | Drafted |
+| 3. The certification roadmap (title to be picked) | Dec 22, 2026 | Outline, verified facts and questions for Allen | Not started | Concept only | Not started |
+| 4. Teardown and infrastructure preparation | Dec 29, 2026 | Planned. Capture list comes first. | Planned | Planned | Planned |
 
 Full schedule: [editorial-calendar.md](editorial-calendar.md)
 
@@ -78,6 +80,10 @@ Full schedule: [editorial-calendar.md](editorial-calendar.md)
 
 - Study group: collecting interest from the Chapter 1 announcement.
 - Chapter 2: approved by Allen on 2026-12-12 and pushed to WordPress as a draft (post 2747). Still his: set the featured image, publish on Tuesday 2026-12-15 (moved up from December 22 by Allen), then post to LinkedIn.
+
+## Certification mapping (2026-12-12)
+
+Objective titles for the Administrator and VKS exams are in `certifications/`, each mapped to the proposed lab. Administrator: 46 of 60 hands-on, 5 partly, 9 not (eight vSAN objectives and NSX Federation). VKS: 19 of 33 hands-on, 9 partly, 5 mostly study. Operations is not mapped per objective yet. The vSAN gap needs Allen's decision.
 
 ## Next
 
