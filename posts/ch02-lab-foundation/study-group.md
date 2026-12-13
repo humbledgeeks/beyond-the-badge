@@ -1,7 +1,7 @@
 # Study group: Chapter 2, how would you design your VCF lab?
 
-Week of: 2026-12-22
-Goes with: Chapter 2 (the lab: infrastructure, architecture and deployment planning)
+Week of: 2026-12-15
+Goes with: Chapter 2, Back to the Lab: Building the Foundation
 Status: Draft. Reading links still to be verified and added.
 
 ## This week's topic
@@ -12,8 +12,9 @@ Every VCF deployment starts long before the installer does. This week is about p
 
 1. What hardware or lab environment are you planning to use, and what is its biggest limitation?
 2. Which decisions in a VCF design are easy to change after deployment, and which ones are you stuck with?
-3. How are you planning storage for the management domain and for workloads, and why?
-4. What has caught you out in a deployment before that better planning would have prevented?
+3. How are you planning storage for the management domain and for workloads, and why? Would you mix block and file storage?
+4. One NSX instance shared across domains, or one per domain? What does each choice cost you?
+5. What has caught you out in a deployment before that better planning would have prevented?
 
 ## Try it in your lab
 
@@ -40,6 +41,7 @@ Talk these through. There is no answer key, on purpose.
 1. Why do name resolution and time synchronization have to be right before a deployment starts, and what tends to happen when they are not?
 2. What is the purpose of separating a management domain from workload domains?
 3. If you only had enough hosts for one cluster, what would you give up and what would you keep?
+4. The exams are written against VCF 9.0. If your lab runs something newer, how do you keep track of what is different?
 
 ## Notes from the call
 

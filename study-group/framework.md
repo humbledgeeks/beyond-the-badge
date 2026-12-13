@@ -20,9 +20,17 @@ You do not have to be a Broadcom Knight to take part.
 
 | When | What |
 |---|---|
-| Tuesday | The new chapter goes live on HumbledGeeks.com, and the LinkedIn post carries that week's discussion topic |
-| During the week | Try the lab exercise, do the reading, post questions and findings in the LinkedIn comments |
-| Live call (day to be decided) | An informal call, about 45 to 60 minutes |
+| Tuesday (publishing day to be reconfirmed) | The new chapter goes live on HumbledGeeks.com, and the LinkedIn post carries that week's discussion topic |
+| During the week | Try the lab exercise, do the reading, post questions and findings in the LinkedIn comments or the Discord channel |
+| Weekly study session (day to be decided) | An informal call, about 45 to 60 minutes |
+
+## Where the group meets
+
+| Place | Used for | Status |
+|---|---|---|
+| LinkedIn | Invitations, the weekly topic and discussion in the comments | In use. The Chapter 1 announcement went out on 2026-12-12. |
+| Discord, the existing VCP-VCF-StudyGroup channel | Inviting VMware community members and day to day discussion | Confirmed by Allen on 2026-12-12 as the second place to invite people |
+| Weekly study session | The live call | Intended. Day, time, time zone and platform are not decided. |
 
 ## The weekly call
 
@@ -65,13 +73,14 @@ The weekly topics follow the [editorial calendar](../tracking/editorial-calendar
 
 | Week | Topic | File |
 |---|---|---|
-| Dec 15, 2026 | Introductions and logistics | [Chapter 1](../posts/ch01-challenge-accepted/study-group.md) |
-| Dec 22, 2026 | How would you design your VCF lab? | [Chapter 2](../posts/ch02-lab-foundation/study-group.md) |
+| Dec 12, 2026 | Introductions and logistics | [Chapter 1](../posts/ch01-challenge-accepted/study-group.md) |
+| Dec 15, 2026 | How would you design your VCF lab? (Chapter 2: Back to the Lab: Building the Foundation) | [Chapter 2](../posts/ch02-lab-foundation/study-group.md) |
 
 ## Open items for Allen
 
 - [ ] Day and time of the weekly call, and the time zone to advertise.
-- [ ] Teams or Zoom.
-- [ ] How people sign up (comment or direct message on LinkedIn today; a simple form later if numbers grow).
+- [ ] Platform for the live session: Teams, Zoom, or a Discord voice channel.
+- [ ] The sign-up workflow (comment or direct message on LinkedIn today, plus Discord; a simple form later if numbers grow).
+- [ ] How people get into the Discord channel: an invite link that can be shared publicly, or invitations one by one.
 - [ ] Whether calls are recorded. Suggestion: no, so people speak freely.
 - [ ] Date of the first call. Suggestion: the first full week of January, after the holidays.

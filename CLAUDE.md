@@ -79,7 +79,9 @@ posts/chNN-<slug>/      one folder per weekly chapter
   notes.md              lab notes, ground truth, open questions, suggestions for Allen
 posts/_template/        copy this to start a chapter
 certifications/         roadmap.md plus one file per exam
-lab/                    design, deployment log, issues and resolutions
+lab/                    hardware inventory, high-level and low-level design, network inventory,
+                        diagrams/ (Draw.io sources and exports), deployment log, issues
+  _private/             actual subnets, addresses and hostnames (gitignored, never committed)
 study-group/            framework.md; _private/ is gitignored
 branding/               style guide and master hero images
 tracking/               STATUS.md, editorial-calendar.md, tasks.md, lessons-learned.md
@@ -108,7 +110,7 @@ Each Tuesday chapter goes through these steps. Do not skip the review steps.
 
 1. Review last week's progress in `tracking/STATUS.md`.
 2. Confirm this week's topic against `tracking/editorial-calendar.md`. If the lab went somewhere else, the calendar changes, not the story.
-3. Gather Allen's lab notes (`notes.md`) and screenshots (`_inbox/`).
+3. Gather Allen's lab notes (`notes.md`) and screenshots (`_inbox/`). For a technical chapter, the screenshot list went to him before the work started (see "Screenshot workflow").
 4. Research and validate the technical content against official Broadcom and VMware documentation. Keep the source links.
 5. Prepare the blog article (`post.md`).
 6. Prepare the LinkedIn post (`linkedin.txt`).
@@ -118,6 +120,8 @@ Each Tuesday chapter goes through these steps. Do not skip the review steps.
 10. After approval: push the WordPress draft, then update the calendar and tracker.
 
 ## Screenshot workflow
+
+**Before a technical chapter begins,** give Allen the list of screenshots to capture: each screen, in the order he will reach it, with what must be visible and what to blur. He asked for this on 2026-12-12 so he can document the work as he does it, not recreate screenshots afterward. The list goes in the chapter's `notes.md` under "Screenshots to capture". A chapter that is not hands-on (an introduction, the roadmap) does not need one.
 
 1. Allen blurs anything sensitive, exports, and drops the files into the chapter's `_inbox/`.
 2. Look at every image. Flag anything sensitive that is still visible. Propose the order, the file names and the captions.
@@ -170,7 +174,7 @@ Nothing public happens without Allen's explicit OK at that moment:
 
 ## Confidentiality and redaction
 
-**Allowed to show:** lab hostnames, lab IP addresses and lab usernames from the HumbleGeeks Solutions lab.
+**Allowed to show:** lab hostnames, lab IP addresses and lab usernames from the HumbleGeeks Solutions lab, once Allen has approved them. As of 2026-12-12 that approval is pending for the redeploy: until he gives it, subnets, addresses and hostnames stay in `lab/_private/` and public files carry VLAN IDs and purposes only. The VLAN IDs and purposes themselves are approved for publication (Allen, 2026-12-12). Port-channel IDs on his drawings are illustrative and are not used.
 
 **Always removed:** passwords, license keys, activation codes, depot and site IDs, tokens, certificates' private material, and anything belonging to a customer or to an employer.
 
@@ -185,6 +189,11 @@ Nothing public happens without Allen's explicit OK at that moment:
 
 - Prefer official Broadcom documentation, VMware technical resources and what actually happened in Allen's lab.
 - Do not assume an architecture, software version or configuration. Check the lab notes or ask.
+- The lab target is VMware Cloud Foundation 9.1.2 (Allen, 2026-12-12). The exams are written against VCF 9.0, so call out differences.
+- The lab is a learning and demonstration environment. Never present it as a supported production reference architecture.
+- The blades are older than what VCF 9 supports and VCF deploys on them with a CPU support warning. Allen accepts that for a learning lab. Say so plainly when it comes up, and never suggest it is supported or suitable for production.
+- Lab documents label every statement as Confirmed, Proposed or Open (see `lab/README.md`). Keep the three apart. In articles, a proposed design is written as a plan, never as something already built.
+- When Allen's statement and an older record disagree, record his statement, note the conflict and ask. Do not pick one silently.
 - Do not invent exam codes, requirements or product behavior. If it cannot be verified, say so.
 - Link sources where they help the reader.
 - Keep Allen's personal recommendations clearly separate from official vendor guidance.

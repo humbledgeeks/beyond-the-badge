@@ -22,4 +22,8 @@ __pycache__/
 
 # Publisher working files
 **/_preview.html
+**/_preview.pdf
 **/.wp-media-map.json
+
+# Printable checklist for Allen: a dated snapshot, kept local
+tracking/what-i-need-from-allen.pdf

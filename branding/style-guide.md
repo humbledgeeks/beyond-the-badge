@@ -59,6 +59,14 @@ Title, tagline, chapter number and date are added as text afterwards so they are
 
 ## Open decisions for Allen
 
+On 2026-12-12 Allen sent a recommendation for each of these and marked them as recommendations, not approved decisions. They are recorded here and nothing is treated as decided. The two launch images were supplied again as branding references and are kept in `branding/_inbox/`, which is not committed.
+
+| Point | Recommendation on the table | Approved? |
+|---|---|---|
+| Broadcom logo and wording | A plain Knight crest, without the Broadcom logo | No |
+| Checkmarks on The Desk | Remove the premature completion checkmarks | No |
+| Which image where | The Path for milestone chapters, The Desk for lab and study chapters | No |
+
 1. **Broadcom logo and "BROADCOM® KNIGHT" wording.** Both launch images include the Broadcom logo and registered mark. That may fall under Broadcom's brand rules, and it works against the "not an official announcement" goal. Options: keep as is, or regenerate with a plain "Knight" crest and no logo.
 2. **Checkmarks on The Desk.** The laptop shows all three certifications ticked and the notepad shows "Redeploy VCF Lab" checked. Neither has happened yet.
 3. **Which image leads Chapter 1.** Suggestion: The Path for the Chapter 1 blog and LinkedIn announcement, The Desk for study and lab chapters.

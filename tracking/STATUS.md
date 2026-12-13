@@ -19,7 +19,8 @@ Detail: [certifications/roadmap.md](../certifications/roadmap.md)
 
 | Stage | Status | Notes |
 |---|---|---|
-| Design and deployment planning | Planned | Chapter 2 |
+| Hardware inventory | In progress | Handoff received 2026-12-12. Blade mix, memory and NFS VLAN confirmed. Open: CPU models, boot method, a few cabling checks. See [hardware-inventory.md](../lab/hardware-inventory.md). |
+| Design and deployment planning | In progress | Target VCF 9.1.2 confirmed. Design proposed, not validated. Chapter 2. |
 | Teardown of the existing VCF environment | Planned | Not started |
 | Hardware and infrastructure preparation | Planned | |
 | Management domain | Planned | |
@@ -38,7 +39,7 @@ Detail: [lab/](../lab)
 | Chapter | Date | Blog | LinkedIn | Hero | Study group topic |
 |---|---|---|---|---|---|
 | 1. Challenge Accepted!! | Published Dec 12, 2026 | [Live](https://humbledgeeks.com/beyond-the-badge-chapter-1-challenge-accepted/) (post 2738) | [Posted](https://www.linkedin.com/feed/update/urn:li:activity:7537605228473327617/) | Set by Allen as the featured image | Drafted |
-| 2. The lab | Dec 22, 2026 | Outline ready, needs lab details | Planned | Planned | Drafted |
+| 2. Back to the Lab: Building the Foundation | Dec 15, 2026 | Approved. WordPress draft (post 2747). | Approved | Approved | Drafted |
 
 Full schedule: [editorial-calendar.md](editorial-calendar.md)
 
@@ -47,8 +48,9 @@ Full schedule: [editorial-calendar.md](editorial-calendar.md)
 | Item | Status |
 |---|---|
 | Framework | Drafted, in review |
-| Platform | LinkedIn for the weekly topic, plus a weekly live call |
-| Call day, time and tool | Not decided |
+| Platform | LinkedIn and the existing Discord VCP-VCF-StudyGroup channel, plus a weekly study session |
+| Session day, time, time zone and platform | Not decided |
+| Recording and sign-up workflow | Not decided |
 | First call | Not scheduled |
 | People who have expressed interest | 0 so far (announcement posted 2026-12-12) |
 | Topics people are asking about | None yet |
@@ -70,10 +72,12 @@ Full schedule: [editorial-calendar.md](editorial-calendar.md)
 - 2026-12-12: Chapter 1 published on HumbledGeeks.com by Allen.
 - 2026-12-12: Chapter 1 LinkedIn announcement posted by Allen.
 
+- 2026-12-12: Lab handoff received from Allen. Hardware inventory, high-level and low-level design, VLAN inventory and editable drawings written. Target version set to VCF 9.1.2.
+
 ## In progress
 
 - Study group: collecting interest from the Chapter 1 announcement.
-- Chapter 2 preparation.
+- Chapter 2: approved by Allen on 2026-12-12 and pushed to WordPress as a draft (post 2747). Still his: set the featured image, publish on Tuesday 2026-12-15 (moved up from December 22 by Allen), then post to LinkedIn.
 
 ## Next
 

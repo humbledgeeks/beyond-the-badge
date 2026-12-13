@@ -1,0 +1,34 @@
+🛡️ Beyond the Badge: A Knight's Journey | Chapter 2
+
+Back to the Lab: Building the Foundation
+
+In Chapter 1, I shared my goal: three VCAP certifications by May 1st, 2027, and a complete redeploy of VMware Cloud Foundation in my HumbleGeeks Solutions lab.
+
+Before I deploy anything, I wanted to document the starting point.
+
+So this week there's no deployment. Just where things stand today:
+
+🎯 What's in the lab: Cisco UCS, Cisco Meraki and two NetApp arrays
+🎯 What I'm planning to build on VCF 9.1.2
+🎯 What I still haven't decided
+
+I also want to be upfront about something. Some of this hardware is a few generations old. I recently deployed VCF on these blades, and yes, I get the CPU warning.
+
+But this is my lab, and it's for learning. It is not a supported production reference architecture, and I'm not presenting it as one.
+
+In Chapter 1, I said I wanted to explain why I'm making certain design decisions rather than simply documenting which buttons to click. This chapter is where that starts.
+
+Why two domains with four hosts each? Why a dedicated NSX instance for each domain? Why am I looking at BGP this time? It's all in there, along with a few lessons from my previous deployment.
+
+🤝 This week's study group topic: how would you design your VCF lab?
+
+What hardware are you working with, and what's its biggest limitation? Leave a comment below or send me a direct message.
+
+Technology never stops evolving, and neither should we.
+
+Back to the lab! 💪
+
+Read Chapter 2 on HumbledGeeks.com 👇
+https://humbledgeeks.com/beyond-the-badge-chapter-2-back-to-the-lab-building-the-foundation/
+
+#BeyondTheBadge #BroadcomKnights #VMware #VMwareCloudFoundation #VCF #VCAP #CiscoUCS #NetApp #HumbleGeeksSolutions #NeverStopLearning
