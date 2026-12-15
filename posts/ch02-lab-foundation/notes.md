@@ -50,6 +50,29 @@ Chapter 1 promised this: "I'll cover the underlying infrastructure, compute, net
   - What the banners state was checked against the article: 8 blades, 7 x B200 M4, 1 x B200 M5, 3,584 GB; ASA A30 on Fibre Channel with VMFS; AFF A300 on NFS v3; VCF 9.1.2 with four hosts in each domain; static routing or BGP still open. All match.
   - Alt text for the nine images is the assistant's wording and is in `post.md`. No captions were added.
   - Not checked: the draft as it looks in the theme, because the preview needs Allen's WordPress login. On the published Chapter 1 page, an image block of this size fills the text column and keeps its proportions.
+- 2026-12-14, artwork clean-up, at Allen's request ("Lets fix the Chapter 2 artwork clean-up"). Allen confirmed the draft looks good with the hero showing, then asked for the clean-up offered above. Eight images were corrected, uploaded again and swapped on draft 2747:
+  - Edge strips trimmed on seven banners (Compute, Connecting the Kingdom, Storage, Protecting the Foundation, The Blueprint, Lessons From the Journey, The Road Ahead). Each strip was a sliver of the neighbouring picture and a white frame line, 23 to 74 pixels deep. After trimming, each banner was brought back to 3840 pixels wide, so heights changed by a few pixels.
+  - Protecting the Foundation: the Windows logo on the AD server is replaced by a plain directory tree icon, drawn to match the DNS globe.
+  - The Knights' Roundtable: the apple-shaped mark is removed from three laptop lids. The same correction is made on the shared master in `branding/series/` and on the Chapter 3 copies.
+  - The Knight's Forge needed nothing and is unchanged (media 2789).
+  - The eight files as Allen supplied them moved from `images/` to `originals/`, under their supplied names.
+  - Read back afterwards: status draft, text blocks identical in every revision, title, excerpt, slug, categories, tags and featured image unchanged, eleven images, each click-through identical to the file in `images/`.
+
+| Media id now | File in `images/` | Opens on click | Largest size shown on the page |
+|---|---|---|---|
+| 2789 | `btb-ch02-art-02-knights-forge.png` | 3840 x 1070, 3.7 MB | 2560 x 713 |
+| 2799 | `btb-ch02-art-03-compute-foundation.png` | 3840 x 1085, 3.4 MB | 2560 x 723 |
+| 2800 | `btb-ch02-art-04-connecting-the-kingdom.png` | 3840 x 1014, 4.2 MB | 2560 x 676 |
+| 2748 | `btb-ch02-01-physical-network-topology.png` | 1536 x 1024, 1.7 MB | 1536 x 1024 |
+| 2801 | `btb-ch02-art-06-storage-foundation.png` | 3840 x 1013, 3.5 MB | 2560 x 675 |
+| 2802 | `btb-ch02-art-07-protecting-the-foundation.png` | 3840 x 977, 3.2 MB | 2560 x 651 |
+| 2803 | `btb-ch02-art-08-blueprint.png` | 3840 x 1044, 3.7 MB | 2560 x 696 |
+| 2746 | `btb-ch02-02-logical-architecture.png` | 1536 x 1024, 1.5 MB | 1536 x 1024 |
+| 2804 | `btb-ch02-art-10-lessons-from-the-journey.png` | 3840 x 1018, 3.9 MB | 2560 x 679 |
+| 2805 | `btb-ch02-art-11-road-ahead.png` | 3840 x 1037, 3.9 MB | 2560 x 691 |
+| 2806 | `btb-ch02-art-12-knights-roundtable.png` | 3840 x 2161, 9.7 MB | 2560 x 1441 |
+
+  - No longer used and still in the media library: 2790 to 2797 (the first upload of these eight) and 2745 (the first topology upload of 2026-12-12). Deleting them is permanent and waits for Allen's word.
 
 **Image scope (Allen, 2026-12-12):** the hero image, the physical network topology and the logical architecture drawing. No configuration screenshots in this chapter; those start with the deployment chapters.
 
