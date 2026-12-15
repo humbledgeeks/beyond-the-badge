@@ -23,6 +23,33 @@ Chapter 1 promised this: "I'll cover the underlying infrastructure, compute, net
 - The LinkedIn post did not mention link counts and is unchanged.
 - Not re-checked on the live switches. The record is ten weeks old and has no aggregation data, so "LACP" stays as Allen stated it.
 - Pushed to WordPress draft 2747 on 2026-12-12 with Allen's OK ("Yes, push draft"). Checked after the push: status draft, slug, categories, tags and featured image unchanged, the new sentence in place, both images loading. The earlier topology upload, with the old link counts, is still in the WordPress media library; no post uses it, and removing it is Allen's call.
+- 2026-12-14, at Allen's request ("Lets update Chapter 2 blog post with any images, I dont see the header"): the hero was uploaded to WordPress (media 2788, `btb-ch02-hero-8a0b4370.png`) and set as the featured image of draft 2747. Read back afterwards: status still draft, slug, title and content unchanged, hero and both body images load. This is the copy of the hero that is in `hero/`. If Allen places a final export there, the featured image should be replaced with it.
+- 2026-12-14, section images. Allen approved an illustrated layout of this chapter and sent `CH2-complete-claude-handoff.zip` with the instruction to update draft 2747, upload the 3840 pixel PNGs and make every image open at full resolution. Done the same day:
+  - Nine images uploaded as supplied, byte for byte: eight section banners and The Knights' Roundtable. Each sits directly under its section heading. Both technical drawings stay where they were and now open their full-size file on click. The hero is unchanged (media 2788).
+  - Read back afterwards: status draft, no date set, slug, title, excerpt, categories, tags, featured image and every text block, link and the VLAN table unchanged. Eleven image blocks, all linked.
+  - WordPress keeps the 3840 upload untouched and serves it on click. On the page it uses its own reduced copy, 2560 pixels wide at most, and offers the browser smaller sizes.
+
+| Media id | File in `images/` | Opens on click | Largest size shown on the page | Other sizes WordPress offers |
+|---|---|---|---|---|
+| 2789 | `btb-ch02-art-02-knights-forge.png` | 3840 x 1070, 3.7 MB | 2560 x 713 | 768, 1024, 1536, 2048, 2560 |
+| 2790 | `btb-ch02-art-03-compute-foundation.png` | 3840 x 1066, 3.3 MB | 2560 x 711 | 768, 1024, 1536, 2048, 2560 |
+| 2791 | `btb-ch02-art-04-connecting-the-kingdom.png` | 3840 x 1034, 4.0 MB | 2560 x 689 | 768, 1024, 1536, 2048, 2560 |
+| 2748 | `btb-ch02-01-physical-network-topology.png` | 1536 x 1024, 1.7 MB | 1536 x 1024 | 768, 1024, 1536 |
+| 2792 | `btb-ch02-art-06-storage-foundation.png` | 3840 x 1022, 3.4 MB | 2560 x 681 | 768, 1024, 1536, 2048, 2560 |
+| 2793 | `btb-ch02-art-07-protecting-the-foundation.png` | 3840 x 1016, 3.4 MB | 2560 x 677 | 768, 1024, 1536, 2048, 2560 |
+| 2794 | `btb-ch02-art-08-blueprint.png` | 3840 x 1063, 3.6 MB | 2560 x 709 | 768, 1024, 1536, 2048, 2560 |
+| 2746 | `btb-ch02-02-logical-architecture.png` | 1536 x 1024, 1.5 MB | 1536 x 1024 | 768, 1024, 1536 |
+| 2795 | `btb-ch02-art-10-lessons-from-the-journey.png` | 3840 x 1066, 3.9 MB | 2560 x 711 | 768, 1024, 1536, 2048, 2560 |
+| 2796 | `btb-ch02-art-11-road-ahead.png` | 3840 x 1072, 3.8 MB | 2560 x 715 | 768, 1024, 1536, 2048, 2560 |
+| 2797 | `btb-ch02-art-12-knights-roundtable.png` | 3840 x 2161, 9.7 MB | 2560 x 1441 | 768, 1024, 1536, 2048, 2560 |
+
+  - The zip arrived cut short. The handoff note and the twelve 3840 pixel PNGs were recovered whole and checked against their checksums. Missing: the `images/original/` folder, the web copies, the approved illustrated PDF and the Markdown. Because the PDF is missing, the exact position of each image inside its section could not be compared with it.
+  - Kept in `originals/`: the handoff note and the three 3840 pixel copies of the hero and the two drawings. Those three are enlargements of the files already in this folder, so the repository files stay the ones in use, as Allen asked. The nine uploaded files are in `images/`.
+  - The 3840 pixel files are enlargements, not native renders, and the banners were cut from a larger composite (handoff note). Several banners show a thin strip of the neighbouring picture along the top or left edge: Compute, Storage, Protecting the Foundation, The Blueprint, Lessons From the Journey, The Road Ahead, and a few pixels on Connecting the Kingdom. Uploaded as supplied. Offer to Allen: trim the strips.
+  - Logos in the artwork: a Windows logo on the AD server in Protecting the Foundation, and an apple-shaped logo on three laptops in the Roundtable. Uploaded as supplied. Allen's call.
+  - What the banners state was checked against the article: 8 blades, 7 x B200 M4, 1 x B200 M5, 3,584 GB; ASA A30 on Fibre Channel with VMFS; AFF A300 on NFS v3; VCF 9.1.2 with four hosts in each domain; static routing or BGP still open. All match.
+  - Alt text for the nine images is the assistant's wording and is in `post.md`. No captions were added.
+  - Not checked: the draft as it looks in the theme, because the preview needs Allen's WordPress login. On the published Chapter 1 page, an image block of this size fills the text column and keeps its proportions.
 
 **Image scope (Allen, 2026-12-12):** the hero image, the physical network topology and the logical architecture drawing. No configuration screenshots in this chapter; those start with the deployment chapters.
 

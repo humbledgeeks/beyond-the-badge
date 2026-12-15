@@ -46,7 +46,9 @@ REPO = Path(__file__).resolve().parent.parent
 USER_AGENT = "beyond-the-badge-publisher/1.0"
 EXCERPT_MAX = 155
 CTYPE = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".gif": "image/gif"}
-IMG_REF = re.compile(r"\]\((images/[A-Za-z0-9._/-]+\.(?:jpe?g|png|gif))\)")
+# Matches ![alt](images/x.jpg), ![alt](images/x.jpg "Caption") and the link target in
+# [![alt](images/x.jpg "Caption")](images/x-full.jpg): a web copy that opens the full-size file.
+IMG_REF = re.compile(r"\]\((images/[A-Za-z0-9._/-]+\.(?:jpe?g|png|gif))(?:\s+\"[^\"]*\")?\)")
 
 
 # ---------------------------------------------------------------------------
@@ -125,25 +127,26 @@ def to_blocks(body_html, media_ids):
             attrs = "" if level == 2 else f' {{"level":{level}}}'
             blocks.append(f'<!-- wp:heading{attrs} -->\n<h{level} class="wp-block-heading">{inner}</h{level}>\n<!-- /wp:heading -->')
         else:
-            img = re.match(r'^<p>\s*<img ([^>]+?)/?>\s*</p>$', el, re.DOTALL)
+            img = re.match(r'^<p>\s*(?:<a href="([^"]+)">)?\s*<img ([^>]+?)/?>\s*(?:</a>)?\s*</p>$', el, re.DOTALL)
             if img:
-                src = re.search(r'src="([^"]+)"', img.group(1))
-                alt = re.search(r'alt="([^"]*)"', img.group(1))
+                link = img.group(1)                      # set when the image opens a full-size file
+                src = re.search(r'src="([^"]+)"', img.group(2))
+                alt = re.search(r'alt="([^"]*)"', img.group(2))
+                cap = re.search(r'title="([^"]*)"', img.group(2))   # the Markdown image title is the caption
                 src = src.group(1) if src else ""
                 alt = alt.group(1) if alt else ""
                 mid = media_ids.get(src)
-                if mid:
-                    blocks.append(
-                        f'<!-- wp:image {{"id":{mid},"sizeSlug":"large","linkDestination":"none"}} -->\n'
-                        f'<figure class="wp-block-image size-large"><img src="{src}" alt="{alt}" class="wp-image-{mid}"/></figure>\n'
-                        f'<!-- /wp:image -->'
-                    )
-                else:
-                    blocks.append(
-                        f'<!-- wp:image {{"sizeSlug":"large","linkDestination":"none"}} -->\n'
-                        f'<figure class="wp-block-image size-large"><img src="{src}" alt="{alt}"/></figure>\n'
-                        f'<!-- /wp:image -->'
-                    )
+                tag = f'<img src="{src}" alt="{alt}"' + (f' class="wp-image-{mid}"' if mid else "") + "/>"
+                if link:
+                    tag = f'<a href="{link}">{tag}</a>'
+                if cap and cap.group(1):
+                    tag += f'<figcaption class="wp-element-caption">{cap.group(1)}</figcaption>'
+                attrs = (f'"id":{mid},' if mid else "") + f'"sizeSlug":"large","linkDestination":"{"custom" if link else "none"}"'
+                blocks.append(
+                    f'<!-- wp:image {{{attrs}}} -->\n'
+                    f'<figure class="wp-block-image size-large">{tag}</figure>\n'
+                    f'<!-- /wp:image -->'
+                )
             else:
                 blocks.append(f"<!-- wp:paragraph -->\n{el}\n<!-- /wp:paragraph -->")
 
@@ -227,14 +230,20 @@ def upload_images(s, api, post_dir, body_md):
                 f"{api}/media",
                 headers={"Content-Disposition": f'attachment; filename="{name}"',
                          "Content-Type": CTYPE[p.suffix.lower()]},
-                data=data, timeout=120,
+                data=data, timeout=600,
             )
             r.raise_for_status()
             j = r.json()
             cache[key] = {"id": j["id"], "url": j["source_url"]}
+            # WordPress scales anything wider than 2560 pixels and keeps the upload beside it.
+            # Remember the untouched file, so a click-through opens the real full size.
+            original = (j.get("media_details") or {}).get("original_image")
+            if original:
+                cache[key]["full"] = j["source_url"].rsplit("/", 1)[0] + "/" + original
             cache_path.write_text(json.dumps(cache, indent=2))
             print(f"  uploaded {name}")
-        body_md = body_md.replace(f"]({rel})", f"]({cache[key]['url']})")
+        body_md = body_md.replace(f")]({rel})", f")]({cache[key].get('full', cache[key]['url'])})")   # click-through target
+        body_md = re.sub(r"\]\(" + re.escape(rel) + r"(?=[\s)])", lambda m: "](" + cache[key]["url"], body_md)
         media_ids[cache[key]["url"]] = cache[key]["id"]
     return body_md, media_ids
 

@@ -36,6 +36,8 @@ No deployment yet. This is the starting point: what's in the lab today, what I'm
 
 ## The HumbleGeeks Solutions Lab
 
+[![Illustration titled The Knight's Forge. A knight in a blue HumbledGeeks cloak sits at a desk with four monitors showing dashboards and a glowing cluster of servers.](images/btb-ch02-art-02-knights-forge.png)](images/btb-ch02-art-02-knights-forge.png)
+
 Those who followed my Zero to VCAP series have already seen this lab. It's a FlexPod-style environment, with Cisco UCS for compute and NetApp for storage, and I covered how it was originally built in [Automating a Cisco UCS FlexPod with NetApp ASA A30 on Broadcom VCF](https://humbledgeeks.com/automating-a-cisco-ucs-flexpod-with-netapp-asa-a30-on-broadcom-vcf/).
 
 The physical hardware isn't changing for this journey. What's changing is everything running on top of it.
@@ -47,6 +49,8 @@ This is a dedicated learning and demonstration environment. It is not a supporte
 Some of this hardware is a few generations old. In a customer environment, every component would be validated against the compatibility guides before anything was racked.
 
 ## Compute
+
+[![Illustration titled The Compute Foundation. A chassis holds eight blades, seven marked M4 and one marked M5, above a plaque reading 8 Blades, 7 x B200 M4, 1 x B200 M5, 3,584 GB Total.](images/btb-ch02-art-03-compute-foundation.png)](images/btb-ch02-art-03-compute-foundation.png)
 
 Compute is a single Cisco UCS 5108 chassis with eight blades. Seven of them are B200 M4 blades and one is a B200 M5.
 
@@ -64,11 +68,13 @@ But this is my lab, and it's for learning.
 
 ## Networking
 
+[![Illustration titled Connecting the Kingdom. Glowing towers on mountain peaks are joined by arcs of blue and gold light.](images/btb-ch02-art-04-connecting-the-kingdom.png)](images/btb-ch02-art-04-connecting-the-kingdom.png)
+
 Upstream of the fabric interconnects is a pair of Cisco Meraki MS425-32 switches.
 
 Each switch has one 10 GbE connection to FI-A and one 10 GbE connection to FI-B. That gives each fabric interconnect its own two-link, cross-stack LACP port channel.
 
-![Physical network topology of the HumbleGeeks Solutions lab, showing two Cisco Meraki MS425-32 switches, two Cisco UCS 6332-16UP fabric interconnects, the UCS 5108 chassis, a NetApp ASA A30 and a NetApp AFF A300](images/btb-ch02-01-physical-network-topology.png)
+[![Physical network topology of the HumbleGeeks Solutions lab, showing two Cisco Meraki MS425-32 switches, two Cisco UCS 6332-16UP fabric interconnects, the UCS 5108 chassis, a NetApp ASA A30 and a NetApp AFF A300](images/btb-ch02-01-physical-network-topology.png)](images/btb-ch02-01-physical-network-topology.png)
 
 A couple of notes on the drawing. The port-channel IDs are illustrative. And for the AFF A300, only the Node 1 connections are drawn to keep things readable. Node 2 mirrors the same connectivity using its own LACP interface group.
 
@@ -88,6 +94,8 @@ You'll notice there's nothing on that list for the NSX overlay or the edge uplin
 
 ## Storage
 
+[![Illustration titled The Storage Foundation. Two storage arrays, one labeled ASA A30, Fibre Channel, VMFS and one labeled AFF A300, NFS v3, are joined by a glowing storage icon.](images/btb-ch02-art-06-storage-foundation.png)](images/btb-ch02-art-06-storage-foundation.png)
+
 There are two NetApp arrays in the lab, and both are staying.
 
 The first is a NetApp ASA A30. Node 1 has two direct Fibre Channel connections to FI-A, and Node 2 has two direct Fibre Channel connections to FI-B. There are no external Fibre Channel switches. My plan is to use it for principal storage in both domains, as VMFS over Fibre Channel.
@@ -102,6 +110,8 @@ Before I deploy anything, I'll be verifying path availability and failover on th
 
 ## What Stays Outside VCF
 
+[![Illustration titled Protecting the Foundation. Two servers labeled AD and DNS sit under a glass dome marked External to VCF, joined by a dotted line to a cloud labeled VCF.](images/btb-ch02-art-07-protecting-the-foundation.png)](images/btb-ch02-art-07-protecting-the-foundation.png)
+
 Active Directory and DNS live outside of VCF, and that's on purpose.
 
 I have two domain controllers, DC1 and DC2, running Windows Server 2025 with AD-integrated DNS. They run on their own ESXi hosts, completely separate from the VCF environment.
@@ -109,6 +119,8 @@ I have two domain controllers, DC1 and DC2, running Windows Server 2025 with AD-
 The reason is simple. I'm about to tear the VCF environment down, and the domain controllers need to stay up while I do it.
 
 ## The Plan
+
+[![Illustration titled The Blueprint. A knight studies a blueprint of VCF 9.1.2 showing a management domain with four hosts and a VI workload domain with four hosts.](images/btb-ch02-art-08-blueprint.png)](images/btb-ch02-art-08-blueprint.png)
 
 The target for the new deployment is VMware Cloud Foundation 9.1.2, which [became generally available in November](https://blogs.vmware.com/cloud-foundation/2026/11/24/announcing-general-availability-of-vmware-cloud-foundation-9-1-2/).
 
@@ -129,7 +141,7 @@ Here's what I'm planning to build. None of this exists yet, and I fully expect s
 - VCF Operations and VCF Automation
 - Identity Broker integration with Active Directory
 
-![Proposed logical architecture for the VMware Cloud Foundation 9.1.2 redeployment, with a management domain and a VI workload domain on Cisco UCS and NetApp storage](images/btb-ch02-02-logical-architecture.png)
+[![Proposed logical architecture for the VMware Cloud Foundation 9.1.2 redeployment, with a management domain and a VI workload domain on Cisco UCS and NetApp storage](images/btb-ch02-02-logical-architecture.png)](images/btb-ch02-02-logical-architecture.png)
 
 To be clear, that drawing is the proposed architecture. It is not an as-built deployment.
 
@@ -161,6 +173,8 @@ The final Edge placement and sizing will be validated during the design phase.
 
 ## Lessons From the Previous Deployment
 
+[![Illustration titled Lessons From the Journey. An open notebook with a hand-drawn NSX sketch lies beside a stack of books, a lantern and a knight's helmet.](images/btb-ch02-art-10-lessons-from-the-journey.png)](images/btb-ch02-art-10-lessons-from-the-journey.png)
+
 During my Zero to VCAP journey, my primary focus was learning the platform, successfully deploying VCF and preparing for my certifications.
 
 This time, I want to spend more time understanding and demonstrating the architectural decisions behind the deployment.
@@ -178,6 +192,8 @@ I also built a separate VLAN for the edge TEPs that the deployment wizard never 
 And I went with static routing because the BGP support on my Meraki MX is limited.
 
 ## What I Haven't Decided Yet
+
+[![Illustration titled The Road Ahead. A knight stands at a fork in a stone road between two signposts, one reading Static Routing and one reading BGP.](images/btb-ch02-art-11-road-ahead.png)](images/btb-ch02-art-11-road-ahead.png)
 
 I said I'd share the entire experience, so here's what is still open.
 
@@ -203,6 +219,8 @@ Planning doesn't feel like exam preparation, but it is. You can't design a deplo
 One thing to keep in mind as you follow along. The exams are written against VCF 9.0 and my lab will be running VCF 9.1.2. Whenever the two behave differently, I'll call it out.
 
 ## Let's Learn Together
+
+[![Illustration titled The Knights' Roundtable. Knights in armor sit around a round table with laptops, a glowing VCF hologram in the middle and books labeled VCAP, VCF and VKS. The banner reads Study Together. Share Knowledge. Grow Together.](images/btb-ch02-art-12-knights-roundtable.png)](images/btb-ch02-art-12-knights-roundtable.png)
 
 This week's topic for the study group is a simple one: how would you design your VCF lab?
 
