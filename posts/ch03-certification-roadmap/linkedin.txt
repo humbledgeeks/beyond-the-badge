@@ -1,16 +1,50 @@
-🛡️ Beyond the Badge: A Knight's Journey | Chapter N
+🛡️ Beyond the Badge: A Knight's Journey | Chapter 3
 
-[Hook. The first two lines are what people see before "see more".]
+The Roadmap to Three VCAPs
 
-[What I did this week, in two or three short paragraphs. One honest thing that went wrong.]
+Three VCAPs. One Deadline. So what do the three exams actually test?
 
-[Certification progress in one line.]
+Before I tear down my lab, I wanted to put the roadmap on paper. This week I went through all three official exam guides, one objective at a time, and lined them up against the VMware Cloud Foundation 9.1.2 environment I'm about to build.
 
-🤝 Study group topic this week: [topic]. [How to join.]
+🎯 VCAP VCF Administrator: 60 objectives across pretty much the entire platform
+🎯 VCAP VCF Operations: 16 objectives, all inside VCF Operations, and deep
+🎯 VCAP VKS: the only one of the three that tests design and troubleshooting as well
 
-Full article on HumbledGeeks.com 👇
-[URL once the post is live]
+A few things stood out. The three exams overlap more than I expected, so the work I put into the first one is also my first pass at the other two.
+
+The storage objectives in the Administrator exam are almost entirely vSAN. My dedicated VCF environment utilizes NetApp storage, providing both Fibre Channel and NFS connectivity. For any vSAN related objectives that require hands-on practice, I have my Lab Builder environment, where I can deploy nested vSAN virtual labs on demand.
+
+Having already earned my VCAP Storage certification during my Zero to VCAP journey, I can build upon that knowledge while dedicating more of my physical VCF lab to Operations, Automation, NSX and VKS.
+
+I'd rather know where the gaps are now than find out in the exam.
+
+📅 Here are the dates I'm working toward. These are target dates, not scheduled exams.
+
+January 15, 2027: VCAP VCF Administrator
+February 15, 2027: VCAP VCF Operations
+March 15, 2027: VCAP VKS
+May 1, 2027: Final deadline
+
+I've made this certification journey a priority and plan to dedicate more than 20 hours per week to my studies. Every topic gets the same six steps:
+
+1. Review the official exam objectives.
+2. Complete the recommended Broadcom training videos.
+3. Reinforce the training through technical documentation.
+4. Apply the knowledge through hands-on lab exercises.
+5. Document and share experiences through the blog and Discord.
+6. Assess knowledge, identify gaps and revisit weaker areas before taking the exam.
+
+🤝 This week's study group topic: reading an exam guide and building a study plan.
+
+Which exam are you working toward, and which objectives are you least comfortable with? Leave a comment below or send me a direct message.
+
+The study group lives in the VCP-VCF-StudyGroup channel on Discord. It's informal and open to everyone. I won't be hosting scheduled classes or formal training sessions. My priority is completing my own certification journey while encouraging community collaboration.
 
 Technology never stops evolving, and neither should we.
 
-#BeyondTheBadge #BroadcomKnights #VMware #VMwareCloudFoundation #VCF #VCAP #HumbleGeeksSolutions #NeverStopLearning
+Back to the lab! 💪
+
+Read Chapter 3 on humbledgeeks.com 👇
+https://humbledgeeks.com/beyond-the-badge-chapter-3-the-roadmap-to-three-vcaps/
+
+#BeyondTheBadge #BroadcomKnights #VMware #VMwareCloudFoundation #VCF #VCAP #VKS #HumbleGeeksSolutions #NeverStopLearning
