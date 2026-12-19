@@ -46,15 +46,15 @@ Titles are as printed in the exam guide. The "Hands-on in the proposed lab?" col
 
 | Objective | Title (from the exam guide) | Chapter | Hands-on in the proposed lab? | Studied | Done in the lab |
 |---|---|---|---|---|---|
-| 4.1 | Given a scenario, deploy a vSAN Cluster within a VCF Workload Domain | 7 | No. The proposed design has no vSAN. Study only (Allen, 2026-12-14). | | |
-| 4.2 | Given a scenario, deploy a vSAN Stretched Cluster within a VCF Workload Domain | 7 | No. The proposed design has no vSAN. Study only (Allen, 2026-12-14). | | |
+| 4.1 | Given a scenario, deploy a vSAN Cluster within a VCF Workload Domain | 7 | No. The proposed design has no vSAN. Practice in nested vSAN labs in Lab Builder as needed (Allen, 2026-12-17). | | |
+| 4.2 | Given a scenario, deploy a vSAN Stretched Cluster within a VCF Workload Domain | 7 | No. The proposed design has no vSAN. Practice in nested vSAN labs in Lab Builder as needed (Allen, 2026-12-17). | | |
 | 4.3 | Given a scenario, deploy a VCF Workload Domain cluster with supported (non-vSAN) Storage | 7 | Yes. VMFS over Fibre Channel and NFS v3. | | |
-| 4.4 | Given a scenario, configure vSAN Cross-Cluster Capacity Sharing and vSAN Storage Clusters | 7 | No. The proposed design has no vSAN. Study only (Allen, 2026-12-14). | | |
-| 4.5 | Given a scenario, configure vSAN Encryption | 7 | No. The proposed design has no vSAN. Study only (Allen, 2026-12-14). | | |
-| 4.6 | Given a scenario, configure vSAN Data Protection | 7 | No. The proposed design has no vSAN. Study only (Allen, 2026-12-14). | | |
-| 4.7 | Given a scenario, complete Day 2 administration tasks on a vSAN Cluster | 7 | No. The proposed design has no vSAN. Study only (Allen, 2026-12-14). | | |
-| 4.8 | Given a scenario, complete Day 2 administration tasks on a vSAN Stretched Cluster | 7 | No. The proposed design has no vSAN. Study only (Allen, 2026-12-14). | | |
-| 4.9 | Given a scenario, create/configure a vSAN Storage policy | 7 | No. The proposed design has no vSAN. Study only (Allen, 2026-12-14). | | |
+| 4.4 | Given a scenario, configure vSAN Cross-Cluster Capacity Sharing and vSAN Storage Clusters | 7 | No. The proposed design has no vSAN. Practice in nested vSAN labs in Lab Builder as needed (Allen, 2026-12-17). | | |
+| 4.5 | Given a scenario, configure vSAN Encryption | 7 | No. The proposed design has no vSAN. Practice in nested vSAN labs in Lab Builder as needed (Allen, 2026-12-17). | | |
+| 4.6 | Given a scenario, configure vSAN Data Protection | 7 | No. The proposed design has no vSAN. Practice in nested vSAN labs in Lab Builder as needed (Allen, 2026-12-17). | | |
+| 4.7 | Given a scenario, complete Day 2 administration tasks on a vSAN Cluster | 7 | No. The proposed design has no vSAN. Practice in nested vSAN labs in Lab Builder as needed (Allen, 2026-12-17). | | |
+| 4.8 | Given a scenario, complete Day 2 administration tasks on a vSAN Stretched Cluster | 7 | No. The proposed design has no vSAN. Practice in nested vSAN labs in Lab Builder as needed (Allen, 2026-12-17). | | |
+| 4.9 | Given a scenario, create/configure a vSAN Storage policy | 7 | No. The proposed design has no vSAN. Practice in nested vSAN labs in Lab Builder as needed (Allen, 2026-12-17). | | |
 | 4.10 | Given a scenario, configure vSphere advanced settings within a VCF Workload Domain | 17 | Yes | | |
 | 4.11 | Given a scenario, manage Virtual Machines within a VCF Workload Domain | 17 | Yes | | |
 | 4.12 | Given a scenario, configure Advance Network Operations within a VCF Workload Domain | 17 | Yes | | |
@@ -107,4 +107,4 @@ Titles are as printed in the exam guide. The "Hands-on in the proposed lab?" col
 | 4.59 | Given a scenario, configure advanced NSX integrations | 12 | Partly. Depends on which integrations the training covers. | | |
 | 4.60 | Perform operational tasks in a VMware NSX environment (syslog, backup/restore etc.) | 12 | Yes | | |
 
-**Summary of the assessment:** 46 of the 60 objectives look reachable hands-on in the proposed lab, 5 partly, and 9 not. Eight of those nine are vSAN objectives (4.1, 4.2 and 4.4 to 4.9). The ninth is NSX Federation (4.48).
+**Summary of the assessment:** 46 of the 60 objectives look reachable hands-on in the proposed lab, 5 partly, and 9 not. Eight of those nine are vSAN objectives (4.1, 4.2 and 4.4 to 4.9), to be practiced in nested vSAN labs in Lab Builder and not counted in the 46. The ninth is NSX Federation (4.48).

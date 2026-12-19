@@ -92,18 +92,18 @@ Blog:
 
 Chapter: 7. Objectives: Administrator 4.1, 4.2, 4.4 to 4.9; Operations none; VKS none.
 
-Not on Allen's list of activities, added so that every objective has a home. Eight Administrator objectives are vSAN and the proposed lab has none. See the decision in the roadmap.
+Not on Allen's list of activities, added so that every objective has a home. Eight Administrator objectives are vSAN. The dedicated VCF environment uses NetApp storage over Fibre Channel and NFS, so hands-on vSAN practice happens in nested vSAN labs in Allen's separate Lab Builder environment (Allen, 2026-12-17).
 
 Recommended training: VCF Storage: Advanced Configuration
 
 Hands-on exercises (proposed):
 
 - Storage policies on the datastores the lab does have.
-- If a nested vSAN cluster is approved: deploy it, apply a policy, turn on encryption, walk the Day 2 tasks.
+- In a nested vSAN lab in Lab Builder, outside the dedicated VCF environment: deploy a cluster, apply a policy, turn on encryption, walk the Day 2 tasks.
 
 Additional study, where the lab does not reach:
 
-- All eight vSAN objectives, unless the nested cluster is approved. Allen already holds VCAP-VCF Storage.
+- The eight vSAN objectives are not covered by the dedicated VCF environment. Study them alongside the nested labs. Allen already holds VCAP-VCF Storage.
 
 Blog:
 
