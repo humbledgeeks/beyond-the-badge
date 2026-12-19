@@ -1,0 +1,22 @@
+🛡️ Beyond the Badge: A Knight's Journey | Chapter 4
+
+Tearing Down to Build Back Up
+
+The old VCF environment is gone. This chapter covers the DNS cleanup, how I split the blades between the two domains, a fresh install of ESXi 9.1.2 on the Cisco UCS blades, new host certificates and a clean start for the shared datastore. That includes the CPU warning, the disk selection screen you really want to slow down on and a hostname mistake I made on the very first host.
+
+🤝 This week's study group topic: documenting an environment before you change it
+
+A few questions to get us started:
+
+1. If an environment you look after was gone tomorrow, which settings exist only in the running system and nowhere else?
+2. What has to stay online while everything around it is rebuilt, and how do you make sure it does?
+3. What did you learn to write down or back up the hard way?
+
+No right or wrong answers. Post yours here in the channel.
+
+Read Chapter 4 👇
+[ADD LINK AFTER PUBLISHING]
+
+Technology never stops evolving, and neither should we.
+
+Back to the lab! 💪

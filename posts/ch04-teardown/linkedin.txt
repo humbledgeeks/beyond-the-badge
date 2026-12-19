@@ -1,0 +1,31 @@
+🛡️ Beyond the Badge: A Knight's Journey | Chapter 4
+
+Tearing Down to Build Back Up
+
+There was nothing wrong with my VCF environment. I tore it down anyway.
+
+I want to go through the entire VMware Cloud Foundation deployment again, and you can't do that by upgrading what's already there.
+
+So I cleaned up DNS, decided which blades go to which domain, reinstalled ESXi 9.1.2 on all eight of them, regenerated the host certificates and wiped the shared datastore.
+
+A few things worth sharing:
+
+🎯 Tearing down VCF doesn't clean up DNS. The old records stay behind until you remove them.
+🎯 When your blades boot from SAN, slow down on the disk selection screen. The boot LUN and the 16 TB shared LUN are right next to each other, so check the device ID and not just the size.
+🎯 Check your hostnames. I left part of the name out on my very first host, and VCF would have caught it later at a much worse time.
+🎯 My fresh ESXi installs all came up with a certificate for localhost. Set the name first, regenerate the certificate, and don't forget the reboot.
+
+And yes, I got the CPU warning. This is my lab, and it's for learning.
+
+🤝 This week's study group topic: documenting an environment before you change it.
+
+If an environment you look after was gone tomorrow, which settings exist only in the running system? And what has to stay online while you rebuild everything around it? Leave a comment below or send me a direct message.
+
+Technology never stops evolving, and neither should we.
+
+Back to the lab! 💪
+
+Read Chapter 4 on humbledgeeks.com 👇
+[ADD LINK AFTER PUBLISHING]
+
+#BeyondTheBadge #BroadcomKnights #VMware #VMwareCloudFoundation #VCF #VCAP #CiscoUCS #NetApp #HumbleGeeksSolutions #NeverStopLearning
