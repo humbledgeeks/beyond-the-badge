@@ -1,0 +1,22 @@
+🛡️ Beyond the Badge: A Knight's Journey | Chapter 5: Deploying VCF 9.1.2
+
+Chapter 5 is live!
+
+My new VCF 9.1.2 management domain is deployed. This is a fresh installation, not an upgrade. I made a few changes in the installer wizard based on past NSX issues, including an IP Pool for the overlay and Standard operational mode on my NSX switch. All 15 validation checks passed and NSX completed all 99 tasks without a retry.
+
+🤝 This week's study group topic: deciding how much availability you really need
+
+I'm curious what everyone else is doing in their labs:
+
+1. With four management hosts, would you choose Simple or High Availability, and why?
+2. Which components would you want to keep running through a host failure, and which ones can wait for a restart?
+3. Has a default setting caught you by surprise during a deployment?
+
+Let's discuss it here in the channel.
+
+Read Chapter 5 👇
+[ADD LINK AFTER PUBLISHING]
+
+Technology never stops evolving, and neither should we.
+
+Back to the lab! 💪

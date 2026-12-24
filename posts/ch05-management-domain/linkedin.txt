@@ -1,0 +1,31 @@
+🛡️ Beyond the Badge: A Knight's Journey | Chapter 5: Deploying VCF 9.1.2
+A Fresh Management Domain Installation
+
+I started over, and my new VMware Cloud Foundation 9.1.2 management domain is up and running!!
+
+I've run into NSX issues during previous deployments on my lab hardware. This time, I made a few changes in the VCF Installer wizard before clicking Deploy, and the NSX stage went straight through.
+
+In Chapter 4, I tore down my existing environment, reinstalled ESXi on all eight blades and prepared the hosts, DNS and storage. In Chapter 5, I put the first four hosts to work.
+
+A few things worth sharing:
+
+• I chose High Availability with the Small deployment size to gain experience with a three-node NSX Manager cluster. My previous lab deployments used the Simple model, and I wanted to do something different.
+• I used an IP Pool for the NSX overlay instead of DHCP, because I don't run DHCP on that network.
+• I selected the NSX Traffic Separation profile and changed the NSX operational mode to Standard to suit my network adapters.
+
+All 15 validation checks passed, and the NSX stage completed all 99 tasks in just under 40 minutes. No retries!
+
+Sometimes the best lessons come from the deployments that didn't go as planned. I was able to take what I learned from those and apply it to this one.
+
+Next up is Day 2 configuration and validation, before building out the workload domain.
+
+🤝 If you're working toward your VCF certifications too, join the conversation in our VCP-VCF-StudyGroup channel on Discord. It's informal and open to everyone. Reach out if you'd like to join.
+
+Read Chapter 5 on humbledgeeks.com 👇
+[ADD LINK AFTER PUBLISHING]
+
+Technology never stops evolving, and neither should we.
+
+Back to the lab! 💪
+
+#BeyondTheBadge #BroadcomKnights #VMware #VCF #VCAP #NSX #HumbleGeeksSolutions
