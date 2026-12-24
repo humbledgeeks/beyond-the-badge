@@ -1,16 +1,16 @@
-[DRAFT, 2026-12-19. The line in brackets waits for Monday's results. Do not post.]
-
 🛡️ Beyond the Badge: A Knight's Journey | Chapter 6: VCF 9.1.2 Day 2
 
 Chapter 6 is live!
 
-[Two or three sentences on what was checked, what was found and what is still open.]
+My VCF 9.1.2 management domain is licensed, backed up and using Active Directory for sign-in. I validated the three-node NSX Manager cluster, extended a TEP pool that was already full, pointed the backups at an SFTP server outside of VCF and set up VCF SSO over LDAPS while keeping the local admin accounts working.
 
-🤝 This week's study group topic: when is a new platform ready?
+🤝 This week's study group topic: Day 2 order of operations
 
-1. What do you check first after a deployment, before you change anything?
-2. Which backup would you miss most if SDDC Manager was gone tomorrow?
-3. How do you make sure a new sign-on setup can't lock you out?
+I'm curious what everyone else is doing in their labs:
+
+1. What do you do first after a deployment, and why?
+2. Have you ever locked yourself out while connecting an identity source?
+3. Where do your backups actually live?
 
 Let's discuss it here in the channel.
 

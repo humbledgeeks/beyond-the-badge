@@ -14,7 +14,7 @@ This file holds the standing rules. It is not a session log. Live status belongs
 | Tagline | Three VCAPs. One Deadline. Challenge Accepted!! |
 | Recurring theme | Technology never stops evolving, and neither should we. |
 | Author | Allen Johnson, Broadcom Knight |
-| Lab | HumbleGeeks Solutions (spelled without a "d") |
+| Lab | HumbledGeeks Solutions, with a "d" (Allen, 2026-12-23; live Chapters 1 to 3 corrected the same day. LinkedIn posts already published keep the old hashtag) |
 | Blog | HumbledGeeks.com (spelled with a "d") |
 | Repository | `humbledgeeks/beyond-the-badge` |
 | Target date | May 1, 2027 |
@@ -186,7 +186,7 @@ Nothing public happens without Allen's explicit OK at that moment:
 
 ## Confidentiality and redaction
 
-**Allowed to show:** lab hostnames, lab IP addresses and lab usernames from the HumbleGeeks Solutions lab, once Allen has approved them. As of 2026-12-12 that approval is pending for the redeploy: until he gives it, subnets, addresses and hostnames stay in `lab/_private/` and public files carry VLAN IDs and purposes only. The VLAN IDs and purposes themselves are approved for publication (Allen, 2026-12-12). Port-channel IDs on his drawings are illustrative and are not used.
+**Allowed to show:** lab hostnames, lab IP addresses and lab usernames from the HumbledGeeks Solutions lab, once Allen has approved them. As of 2026-12-12 that approval is pending for the redeploy: until he gives it, subnets, addresses and hostnames stay in `lab/_private/` and public files carry VLAN IDs and purposes only. The VLAN IDs and purposes themselves are approved for publication (Allen, 2026-12-12). Port-channel IDs on his drawings are illustrative and are not used.
 
 **Always removed:** passwords, license keys, activation codes, depot and site IDs, tokens, certificates' private material, and anything belonging to a customer or to an employer.
 

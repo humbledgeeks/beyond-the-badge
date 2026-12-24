@@ -4,7 +4,7 @@ slug: beyond-the-badge-chapter-3-the-roadmap-to-three-vcaps
 series: "Beyond the Badge: A Knight's Journey"
 chapter: 3
 author: Allen Johnson
-publish_date: 2026-12-22
+publish_date: 2026-12-19
 description: "What the three exams are, what they actually test, how the lab lines up with them and how I plan to study between now and May 1st, 2027."
 categories:
   - Beyond the Badge
@@ -24,7 +24,7 @@ wp_id: 2814
 
 ## Where We Left Off
 
-In [Chapter 2](https://humbledgeeks.com/beyond-the-badge-chapter-2-back-to-the-lab-building-the-foundation/), I walked through the HumbleGeeks Solutions lab and the VMware Cloud Foundation 9.1.2 environment I'm planning to build on top of it.
+In [Chapter 2](https://humbledgeeks.com/beyond-the-badge-chapter-2-back-to-the-lab-building-the-foundation/), I walked through the HumbledGeeks Solutions lab and the VMware Cloud Foundation 9.1.2 environment I'm planning to build on top of it.
 
 Before I tear anything down, I want to talk about what all of this is working toward.
 

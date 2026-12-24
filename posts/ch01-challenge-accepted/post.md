@@ -66,7 +66,7 @@ And that brings me to my next step.
 
 Those who followed my Zero to VCAP series know how much I value having a lab environment.
 
-I'm fortunate enough to have my own enterprise infrastructure lab through HumbleGeeks Solutions, which allows me to work with technologies outside of customer production environments.
+I'm fortunate enough to have my own enterprise infrastructure lab through HumbledGeeks Solutions, which allows me to work with technologies outside of customer production environments.
 
 For this journey, I've decided to completely redeploy my VMware Cloud Foundation environment from the ground up.
 
@@ -161,7 +161,7 @@ By the time we reach May 1st, 2027, I hope this blog series will have become a v
 
 ## What's Next?
 
-In the next article, I'll be taking a closer look at my HumbleGeeks Solutions lab environment.
+In the next article, I'll be taking a closer look at my HumbledGeeks Solutions lab environment.
 
 I'll cover the underlying infrastructure, compute, networking, storage and my initial architecture and design decisions for the new VMware Cloud Foundation deployment.
 

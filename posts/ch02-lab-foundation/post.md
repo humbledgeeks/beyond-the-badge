@@ -34,7 +34,7 @@ So that's what this chapter is.
 
 No deployment yet. This is the starting point: what's in the lab today, what I'm planning to build on top of it and what I still haven't decided.
 
-## The HumbleGeeks Solutions Lab
+## The HumbledGeeks Solutions Lab
 
 [![Illustration titled The Knight's Forge. A knight in a blue HumbledGeeks cloak sits at a desk with four monitors showing dashboards and a glowing cluster of servers.](images/btb-ch02-art-02-knights-forge.png)](images/btb-ch02-art-02-knights-forge.png)
 
@@ -74,7 +74,7 @@ Upstream of the fabric interconnects is a pair of Cisco Meraki MS425-32 switches
 
 Each switch has one 10 GbE connection to FI-A and one 10 GbE connection to FI-B. That gives each fabric interconnect its own two-link, cross-stack LACP port channel.
 
-[![Physical network topology of the HumbleGeeks Solutions lab, showing two Cisco Meraki MS425-32 switches, two Cisco UCS 6332-16UP fabric interconnects, the UCS 5108 chassis, a NetApp ASA A30 and a NetApp AFF A300](images/btb-ch02-01-physical-network-topology.png)](images/btb-ch02-01-physical-network-topology.png)
+[![Physical network topology of the HumbledGeeks Solutions lab, showing two Cisco Meraki MS425-32 switches, two Cisco UCS 6332-16UP fabric interconnects, the UCS 5108 chassis, a NetApp ASA A30 and a NetApp AFF A300](images/btb-ch02-01-physical-network-topology.png)](images/btb-ch02-01-physical-network-topology.png)
 
 A couple of notes on the drawing. The port-channel IDs are illustrative. And for the AFF A300, only the Node 1 connections are drawn to keep things readable. Node 2 mirrors the same connectivity using its own LACP interface group.
 
