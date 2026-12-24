@@ -1,0 +1,26 @@
+🛡️ Beyond the Badge: A Knight's Journey | Chapter 6: VCF 9.1.2 Day 2
+From Deployment to Operational Readiness
+
+A completed installation wizard doesn't mean a private cloud is ready.
+
+In Chapter 5, I deployed a fresh VMware Cloud Foundation 9.1.2 management domain. In Chapter 6, I approached Day 2 the same way I would with a customer: validate it, protect it and secure access to it before building anything on top.
+
+A few things worth sharing:
+
+• My three NSX Managers run on separate ESXi hosts, so losing one host can only take out one manager. That's the reason I chose High Availability this time instead of the single NSX Manager I've used in previous lab deployments.
+• The NSX TEP pool was already full. Four hosts with two tunnel endpoints each used all eight addresses, so I extended the pool before deploying the workload domain, following Broadcom KB 417229.
+• Backups now go to an SFTP server outside of VCF, not to the SDDC Manager appliance.
+• VCF SSO is connected to my existing Active Directory over LDAPS, and the local administrator accounts still work if I ever need them.
+
+Next up is the VI workload domain, using the existing NSX infrastructure.
+
+🤝 If you're working toward your VCF certifications too, join the conversation in our VCP-VCF-StudyGroup channel on Discord. It's informal and open to everyone. Reach out if you'd like to join.
+
+Read Chapter 6 on humbledgeeks.com 👇
+[ADD LINK AFTER PUBLISHING]
+
+Technology never stops evolving, and neither should we.
+
+Back to the lab! 💪
+
+#BeyondTheBadge #BroadcomKnights #VMware #VCF #VCAP #NSX #HumbledGeeksSolutions

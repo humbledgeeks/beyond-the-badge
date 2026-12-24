@@ -1,0 +1,22 @@
+[DRAFT, 2026-12-19. The line in brackets waits for Monday's results. Do not post.]
+
+🛡️ Beyond the Badge: A Knight's Journey | Chapter 6: VCF 9.1.2 Day 2
+
+Chapter 6 is live!
+
+[Two or three sentences on what was checked, what was found and what is still open.]
+
+🤝 This week's study group topic: when is a new platform ready?
+
+1. What do you check first after a deployment, before you change anything?
+2. Which backup would you miss most if SDDC Manager was gone tomorrow?
+3. How do you make sure a new sign-on setup can't lock you out?
+
+Let's discuss it here in the channel.
+
+Read Chapter 6 👇
+[ADD LINK AFTER PUBLISHING]
+
+Technology never stops evolving, and neither should we.
+
+Back to the lab! 💪
