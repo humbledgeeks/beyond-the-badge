@@ -17,7 +17,7 @@ Next up is the VI workload domain, using the existing NSX infrastructure.
 🤝 If you're working toward your VCF certifications too, join the conversation in our VCP-VCF-StudyGroup channel on Discord. It's informal and open to everyone. Reach out if you'd like to join.
 
 Read Chapter 6 on humbledgeeks.com 👇
-[ADD LINK AFTER PUBLISHING]
+https://humbledgeeks.com/beyond-the-badge-chapter-6-vcf-9-1-2-day-2-operational-readiness/
 
 Technology never stops evolving, and neither should we.
 

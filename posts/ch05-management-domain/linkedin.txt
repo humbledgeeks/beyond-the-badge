@@ -22,7 +22,7 @@ Next up is Day 2 configuration and validation, before building out the workload 
 🤝 If you're working toward your VCF certifications too, join the conversation in our VCP-VCF-StudyGroup channel on Discord. It's informal and open to everyone. Reach out if you'd like to join.
 
 Read Chapter 5 on humbledgeeks.com 👇
-[ADD LINK AFTER PUBLISHING]
+https://humbledgeeks.com/beyond-the-badge-chapter-5-deploying-vcf-9-1-2/
 
 Technology never stops evolving, and neither should we.
 

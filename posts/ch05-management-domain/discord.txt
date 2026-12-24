@@ -15,7 +15,7 @@ I'm curious what everyone else is doing in their labs:
 Let's discuss it here in the channel.
 
 Read Chapter 5 👇
-[ADD LINK AFTER PUBLISHING]
+https://humbledgeeks.com/beyond-the-badge-chapter-5-deploying-vcf-9-1-2/
 
 Technology never stops evolving, and neither should we.
 
