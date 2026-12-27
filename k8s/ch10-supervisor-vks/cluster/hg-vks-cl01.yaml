@@ -1,0 +1,59 @@
+# hg-vks-cl01: the first VKS cluster in the HumbledGeeks Solutions Lab.
+# Chapter 10 of Beyond the Badge: A Knight's Journey.
+#
+# Apply this against the SUPERVISOR, in the vSphere Namespace context:
+#   kubectl apply -f hg-vks-cl01.yaml
+#
+# Before applying, replace the two values marked CHANGE ME with what your own
+# Supervisor reports:
+#   kubectl get clusterclass -A        -> classRef name
+#   kubectl get kr                     -> version (use the NAME column)
+#   kubectl get virtualmachineclass    -> VM classes bound to the namespace
+#   kubectl get storageclass           -> storage classes from the namespace's policies
+#
+# Status: applied in the lab on 2026-12-27 exactly as written here. The cluster
+# came up with three control plane nodes and three workers, all Ready, and passed
+# the smoke test in ../validation/smoke-test.yaml. The containerd volume below
+# was created on all six nodes, control plane included.
+
+apiVersion: cluster.x-k8s.io/v1beta2
+kind: Cluster
+metadata:
+  name: hg-vks-cl01
+  namespace: hg-vks-lab            # the vSphere Namespace that owns the cluster
+spec:
+  clusterNetwork:
+    # Networks that only exist inside the cluster. They must not overlap the
+    # Supervisor's workload networks or load balancer ranges. The documentation
+    # examples (192.168.0.0/16 and 10.96.0.0/12) overlap this lab, so both are set.
+    pods:
+      cidrBlocks: ["172.28.0.0/16"]
+    services:
+      cidrBlocks: ["172.29.0.0/16"]
+    serviceDomain: cluster.local
+  topology:
+    classRef:
+      name: builtin-generic-v3.7.0           # CHANGE ME: the ClusterClass shipped with your VKS version
+      namespace: vmware-system-vks-public
+    version: v1.35.11---vmware.7-vkr.1       # CHANGE ME: NAME from `kubectl get kr`
+    controlPlane:
+      replicas: 3                            # 1 or 3. Three keeps the API up through a node failure or update
+    workers:
+      machineDeployments:
+        - class: node-pool
+          name: np-general                   # one general purpose node pool
+          replicas: 3
+          variables:
+            overrides:
+              - name: vmClass                # workers are larger than the control plane
+                value: best-effort-large     # 4 vCPU, 16 GB
+    variables:
+      - name: vmClass                        # default for every node, here the control plane
+        value: best-effort-medium            # 2 vCPU, 8 GB
+      - name: storageClass                   # where node disks are placed
+        value: hg-nfs-a300
+      - name: volumes                        # node disks are small, so container images get their own volume
+        value:
+          - name: containerd
+            mountPath: /var/lib/containerd
+            capacity: 40Gi

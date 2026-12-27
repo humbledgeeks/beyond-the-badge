@@ -1,0 +1,110 @@
+# Platform smoke test for a new VKS cluster. Chapter 10.
+#
+# Apply this against the WORKLOAD cluster (hg-vks-cl01), not the Supervisor:
+#   kubectl apply -f smoke-test.yaml
+#   kubectl -n smoke-test get pods,pvc,svc
+#
+# It proves five things and nothing more:
+#   1. an image can be pulled from a public registry
+#   2. a persistent volume can be provisioned from the storage class
+#   3. a LoadBalancer Service gets an external address
+#   4. pods can resolve cluster and lab DNS names (use the toolbox pod)
+#   5. pods can reach the outside (use the toolbox pod)
+#
+# Every container runs as a non-root user with no extra privileges, so the
+# manifest is accepted under the "restricted" pod security standard.
+#
+# Remove it when the checks are done:
+#   kubectl delete namespace smoke-test
+#
+# Status: applied to hg-vks-cl01 in the lab on 2026-12-27. All five checks passed
+# and the namespace was deleted afterwards.
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: smoke-test
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: smoke-pvc
+  namespace: smoke-test
+spec:
+  accessModes: ["ReadWriteOnce"]
+  storageClassName: hg-nfs-a300          # CHANGE ME: a class from `kubectl get storageclass`
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: smoke-web
+  namespace: smoke-test
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: smoke-web }
+  template:
+    metadata:
+      labels: { app: smoke-web }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: nginx
+          image: nginx/nginx-unprivileged:1.30.9-alpine-slim   # listens on 8080 as UID 101
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet: { path: /, port: 8080 }
+          resources:
+            requests: { cpu: 50m, memory: 32Mi }
+            limits: { cpu: 200m, memory: 128Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: { drop: ["ALL"] }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: smoke-web
+  namespace: smoke-test
+spec:
+  type: LoadBalancer                     # the external address comes from the NSX external IP block
+  selector: { app: smoke-web }
+  ports:
+    - port: 80
+      targetPort: 8080
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: toolbox
+  namespace: smoke-test
+spec:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+    fsGroup: 1000                        # makes the mounted volume writable by the non-root user
+    seccompProfile: { type: RuntimeDefault }
+  containers:
+    - name: toolbox
+      image: busybox:1.37.0
+      command: ["sleep", "3600"]
+      resources:
+        requests: { cpu: 20m, memory: 16Mi }
+        limits: { cpu: 100m, memory: 64Mi }
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities: { drop: ["ALL"] }
+      volumeMounts:
+        - name: data
+          mountPath: /data
+  volumes:
+    - name: data
+      persistentVolumeClaim:
+        claimName: smoke-pvc
