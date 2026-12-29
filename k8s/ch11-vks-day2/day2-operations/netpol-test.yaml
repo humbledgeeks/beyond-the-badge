@@ -1,0 +1,37 @@
+# A throwaway pod for testing the network policies. Chapter 11.
+#
+# Apply this against the WORKLOAD cluster:
+#   kubectl apply -f netpol-test.yaml
+#   P="kubectl -n hg-observability exec netpol-test --"
+#   $P nc -zv -w 3 hg-postgres 5432                      # refused by policy: times out
+#   $P nc -zv -w 3 prometheus-server 80                  # refused by policy: times out
+#   $P wget -qO- -T 3 http://grafana/api/health          # allowed: answers
+#   kubectl -n hg-observability delete pod netpol-test
+#
+# Run the same three lines BEFORE applying network-policies.yaml as well, to
+# see all three answer. The difference is the policy.
+#
+# Status: applied in the lab, December 2026.
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: netpol-test
+  namespace: hg-observability
+  labels: { app: netpol-test }           # not a label any policy allows
+spec:
+  restartPolicy: Never
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 65534
+    seccompProfile: { type: RuntimeDefault }
+  containers:
+    - name: test
+      image: busybox:1.37.0
+      command: ["sleep", "3600"]
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities: { drop: ["ALL"] }
+      resources:
+        requests: { cpu: 10m, memory: 16Mi }
+        limits: { memory: 64Mi }

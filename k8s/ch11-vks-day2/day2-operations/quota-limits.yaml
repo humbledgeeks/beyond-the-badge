@@ -1,0 +1,42 @@
+# A ResourceQuota and a LimitRange for the hg-day2 namespace. Chapter 11.
+#
+# The quota caps what the whole namespace may request. The LimitRange gives
+# containers a default request and limit when they do not set their own.
+#
+# Apply this against the WORKLOAD cluster, after nginx-rollout.yaml:
+#   kubectl apply -f quota-limits.yaml
+#   kubectl -n hg-day2 describe resourcequota hg-day2-quota
+#
+# The exercise: ask for more than the quota allows and read why it stops.
+#   kubectl -n hg-day2 scale deployment/hg-web --replicas=6
+#   kubectl -n hg-day2 get deploy hg-web
+#   kubectl -n hg-day2 get events --sort-by=.lastTimestamp | tail -5
+#   kubectl -n hg-day2 scale deployment/hg-web --replicas=3
+#
+# Status: applied in the lab, December 2026.
+
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: hg-day2-quota
+  namespace: hg-day2
+spec:
+  hard:
+    pods: "5"                            # three web pods fit, six do not
+    requests.cpu: "500m"
+    requests.memory: 512Mi
+    limits.cpu: "2"
+    limits.memory: 1Gi
+    persistentvolumeclaims: "2"
+    services.loadbalancers: "1"
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: hg-day2-defaults
+  namespace: hg-day2
+spec:
+  limits:
+    - type: Container
+      defaultRequest: { cpu: 50m, memory: 64Mi }
+      default: { cpu: 200m, memory: 128Mi }

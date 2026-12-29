@@ -1,0 +1,88 @@
+# Prometheus on VKS. Chapter 11.
+#
+# Helm values for the prometheus-community/prometheus chart, version 31.3.3
+# (Prometheus 3.17.0). This is the plain chart: one Prometheus server, no
+# operator and no custom resources. Install against the WORKLOAD cluster.
+#
+# 1. The node exporter reads the host's /proc and /sys and shares the host's
+#    process namespace, so it cannot run under the "restricted" pod security level.
+#    It gets its own namespace, and only that namespace is relaxed:
+#      kubectl create namespace hg-node-exporter
+#      kubectl label namespace hg-node-exporter pod-security.kubernetes.io/enforce=privileged
+# 2. Then:
+#      helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+#      helm install prometheus prometheus-community/prometheus --version 31.3.3 \
+#        -n hg-observability -f values.yaml
+#
+# Status: applied in the lab, December 2026.
+
+alertmanager:
+  enabled: false                         # no alerting in this chapter
+
+prometheus-pushgateway:
+  enabled: false
+
+kube-state-metrics:
+  enabled: true                          # object state: Deployments, pods, claims, nodes
+  resources:
+    requests: { cpu: 50m, memory: 128Mi }
+    limits: { memory: 256Mi }
+
+prometheus-node-exporter:
+  enabled: true                          # one pod per node, control plane included
+  namespaceOverride: hg-node-exporter
+  # Pod network instead of the host network. VKS nodes accept only their own
+  # service ports from other nodes, so Prometheus could not reach port 9100 on
+  # a node's address. The trade: host interface counters are not collected here;
+  # pod and node network throughput still comes from the kubelet (cAdvisor).
+  hostNetwork: false
+  resources:
+    requests: { cpu: 50m, memory: 64Mi }
+    limits: { memory: 128Mi }
+
+configmapReload:
+  prometheus:
+    resources:
+      requests: { cpu: 10m, memory: 32Mi }
+      limits: { memory: 64Mi }
+
+server:
+  retention: 15d
+  retentionSize: 15GB                    # whichever limit is reached first
+  persistentVolume:
+    enabled: true
+    size: 20Gi
+    storageClass: hg-nfs-a300-latebinding   # CHANGE ME. Late binding: the volume is created when the pod is scheduled
+  resources:
+    requests: { cpu: 500m, memory: 2Gi }
+    limits: { memory: 4Gi }
+  service:
+    type: ClusterIP                      # internal only. Grafana is the way in
+
+# This chart scrapes every pod that carries a prometheus.io/scrape annotation.
+# On VKS that pulls in system pods this platform does not need to watch, so the
+# two annotation-driven pod jobs are off. Services are still discovered.
+scrapeConfigs:
+  kubernetes-pods:
+    enabled: false
+  kubernetes-pods-slow:
+    enabled: false
+  # Off the host network the node exporter reports its pod name as the host
+  # name. Dashboards pick nodes by that label, so it is set back to the node's
+  # real name, which this job already attaches to every sample as "node".
+  kubernetes-service-endpoints:
+    metric_relabel_configs:
+      - source_labels: [__name__, node]
+        regex: node_uname_info;(.+)
+        target_label: nodename
+        replacement: $1
+
+# NetApp Harvest exposes the array's metrics on one endpoint. Harvest collects
+# once a minute, so scraping more often adds nothing.
+extraScrapeConfigs: |
+  - job_name: harvest
+    scrape_interval: 1m
+    scrape_timeout: 50s
+    static_configs:
+      - targets:
+          - hg-harvest.hg-observability.svc.cluster.local:12990

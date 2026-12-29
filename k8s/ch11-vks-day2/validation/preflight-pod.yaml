@@ -1,0 +1,43 @@
+# Preflight pod for Chapter 11. Read-only checks from inside the cluster.
+#
+# Apply this against the WORKLOAD cluster (hg-vks-cl01):
+#   kubectl apply -f preflight-pod.yaml
+#   kubectl -n hg-preflight exec preflight -- curl -sk -o /dev/null -w '%{http_code}\n' https://<array management address>/api/cluster
+#   kubectl -n hg-preflight exec preflight -- curl -s  -o /dev/null -w '%{http_code}\n' https://grafana.com/api/dashboards/1860
+#   kubectl -n hg-preflight exec preflight -- curl -s  -o /dev/null -w '%{http_code}\n' https://ghcr.io/v2/
+#   kubectl -n hg-preflight exec preflight -- nslookup <a name from your own DNS>
+#
+# Expected: 401 from the array (it answers and wants credentials), 200 from
+# grafana.com, 401 from ghcr.io (it answers), and the lab name resolves.
+#
+# Remove it when the checks are done:
+#   kubectl delete namespace hg-preflight
+#
+# Status: applied in the lab, December 2026.
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hg-preflight
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: preflight
+  namespace: hg-preflight
+spec:
+  restartPolicy: Never
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 100                     # curl_user in the image
+    seccompProfile: { type: RuntimeDefault }
+  containers:
+    - name: curl
+      image: curlimages/curl:8.24.0
+      command: ["sleep", "3600"]
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities: { drop: ["ALL"] }
+      resources:
+        requests: { cpu: 10m, memory: 16Mi }
+        limits: { memory: 64Mi }

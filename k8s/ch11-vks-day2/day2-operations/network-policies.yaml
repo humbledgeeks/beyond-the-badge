@@ -1,0 +1,126 @@
+# Network policies for the observability namespace. Chapter 11.
+# Standard Kubernetes NetworkPolicy objects, enforced on VKS by Antrea.
+#
+# The idea: nothing may connect to a pod in this namespace unless a rule below
+# says so. Outbound traffic stays open, so DNS, scraping other namespaces and
+# polling the storage array keep working.
+#
+#   who                          may reach                 port
+#   anyone                       Grafana                   3000
+#   Grafana                      Grafana (alerting peers)  9094
+#   Grafana                      PostgreSQL                5432
+#   Grafana                      Prometheus                9090
+#   Prometheus                   Harvest                   12990
+#   Prometheus                   kube-state-metrics        8080
+#
+# Apply this against the WORKLOAD cluster, after everything is running:
+#   kubectl -n hg-observability get pods --show-labels      (check the labels match)
+#   kubectl apply -f network-policies.yaml
+#   kubectl -n hg-observability get networkpolicy
+#
+# Test it from a throwaway pod (netpol-test.yaml): PostgreSQL and Prometheus
+# must refuse it, Grafana must answer. Then check that every Prometheus target
+# is still up.
+#
+# To take the policies away again:
+#   kubectl delete -f network-policies.yaml
+#
+# Status: applied in the lab, December 2026.
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: hg-observability
+spec:
+  podSelector: {}                        # every pod in the namespace
+  policyTypes: ["Ingress"]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: grafana-allow-web
+  namespace: hg-observability
+spec:
+  podSelector:
+    matchLabels: { app.kubernetes.io/name: grafana }
+  policyTypes: ["Ingress"]
+  ingress:
+    - ports:                             # no "from": the load balancer and in-cluster clients
+        - { protocol: TCP, port: 3000 }
+    - from:                              # Grafana replicas talk to each other for alerting
+        - podSelector:
+            matchLabels: { app.kubernetes.io/name: grafana }
+      ports:
+        - { protocol: TCP, port: 9094 }
+        - { protocol: UDP, port: 9094 }
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: postgres-allow-grafana
+  namespace: hg-observability
+spec:
+  podSelector:
+    matchLabels: { app.kubernetes.io/name: hg-postgres }
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: { app.kubernetes.io/name: grafana }
+      ports:
+        - { protocol: TCP, port: 5432 }
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: prometheus-allow-grafana
+  namespace: hg-observability
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: prometheus
+      app.kubernetes.io/component: server
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: { app.kubernetes.io/name: grafana }
+      ports:
+        - { protocol: TCP, port: 9090 }
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: harvest-allow-prometheus
+  namespace: hg-observability
+spec:
+  podSelector:
+    matchLabels: { app.kubernetes.io/name: harvest }
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: prometheus
+              app.kubernetes.io/component: server
+      ports:
+        - { protocol: TCP, port: 12990 }
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: kube-state-metrics-allow-prometheus
+  namespace: hg-observability
+spec:
+  podSelector:
+    matchLabels: { app.kubernetes.io/name: kube-state-metrics }
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: prometheus
+              app.kubernetes.io/component: server
+      ports:
+        - { protocol: TCP, port: 8080 }

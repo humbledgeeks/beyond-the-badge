@@ -1,0 +1,101 @@
+# NetApp Harvest on VKS, one poller for one ONTAP cluster. Chapter 11.
+#
+# Helm values for NetApp's reference chart oci://ghcr.io/netapp/charts/harvest,
+# version 26.11.0. Install against the WORKLOAD cluster (hg-vks-cl01).
+#
+# Before installing:
+# 1. On the ONTAP cluster, create a read-only REST role and a user for it, as
+#    described in https://netapp.github.io/harvest/26.11/prepare-cdot-clusters/
+#    (REST least-privilege role, http application only). Do not use the admin account.
+#    See ontap-readonly-account.md.
+# 2. Put that user's password in a Secret. It is typed, never stored in a file:
+#      read -s -p "ONTAP monitoring password: " OPW; echo
+#      kubectl -n hg-observability create secret generic harvest-ontap \
+#        --from-literal=password="$OPW"; unset OPW
+# 3. Give Harvest the certificate authority that signed the array's management
+#    certificate, so it can verify who it is talking to. A CA certificate is
+#    public, so a ConfigMap is the right object:
+#      kubectl -n hg-observability create configmap ontap-ca --from-file=ca.pem=<your CA certificate, PEM>
+#    The array's certificate must carry the address below as a subject
+#    alternative name. See ontap-management-certificate.md.
+# 4. Install, giving the cluster management address on the command line:
+#      helm install harvest oci://ghcr.io/netapp/charts/harvest --version 26.11.0 \
+#        -n hg-observability -f values.yaml \
+#        --set harvestConfig.Pollers.aff-a300.addr=<cluster management address>
+#      kubectl apply -f service.yaml
+#
+# Status: applied in the lab, December 2026. Two settings below go beyond the chart's
+# defaults: running as a non-root user, and running without the NET_RAW
+# capability. Both are what the "restricted" pod security level requires, and
+# the poller runs that way in the lab.
+#
+# If the array's certificate cannot be replaced yet, values-insecure-tls.yaml
+# switches verification off. That is a stopgap, and it should be named as one.
+
+fullnameOverride: harvest
+
+image:
+  tag: "26.11.0-1"
+
+harvestConfig:
+  Exporters:
+    prometheus:
+      exporter: Prometheus
+      add_meta_tags: true
+      sort_labels: true
+  Defaults:
+    exporters:
+      - prometheus
+  Pollers:
+    aff-a300:                              # CHANGE ME: a name for your cluster
+      datacenter: HumbledGeeks-DC3         # CHANGE ME: a label that groups clusters in the dashboards
+      addr: CHANGE-ME                      # set with --set at install time
+      auth_style: basic_auth
+      username: svc-harvest-ro             # CHANGE ME: the read-only user created in step 1
+      password: ${ONTAP_PASSWORD}          # expanded from the environment variable below
+      use_insecure_tls: false              # verify the array's certificate
+      ca_cert: /opt/harvest-ca/ca.pem    # against this CA (mounted below from the ontap-ca ConfigMap)
+      collectors:
+        - Rest                             # configuration and capacity over the ONTAP REST API (ONTAP 9.12.1 or later)
+        - RestPerf                         # performance counters over REST
+      # chart-only key, removed before harvest.yml is written:
+      extraEnvVars:
+        - name: ONTAP_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: harvest-ontap
+              key: password
+
+monitoring:
+  scrape:
+    adminSD:
+      enabled: false
+    podMonitor:
+      enabled: false                       # needs the Prometheus Operator, which this lab does not run. Prometheus scrapes service.yaml instead
+
+poller:
+  extraVolumes:
+    - name: ontap-ca
+      configMap:
+        name: ontap-ca
+  extraVolumeMounts:
+    - name: ontap-ca
+      mountPath: /opt/harvest-ca
+      readOnly: true
+  resources:
+    requests: { cpu: 200m, memory: 512Mi }
+    limits: { memory: 1Gi }
+  podSecurityContext:
+    runAsNonRoot: true
+    runAsUser: 65532
+    runAsGroup: 65532
+    seccompProfile:
+      type: RuntimeDefault
+  containerSecurityContext:
+    readOnlyRootFilesystem: false
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop: ["ALL"]
+      add: []                              # the chart default adds NET_RAW
+    seccompProfile:
+      type: RuntimeDefault

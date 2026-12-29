@@ -1,0 +1,35 @@
+# Grafana with three replicas. Chapter 11.
+#
+# Applied on top of values.yaml:
+#   helm upgrade grafana grafana-community/grafana --version 15.7.0 \
+#     -n hg-observability -f values.yaml -f values-ha.yaml
+#
+# What makes more than one replica work:
+#   - the shared PostgreSQL database (values.yaml)
+#   - the same secret key on every replica (values.yaml)
+#   - alerting peers that find each other through a headless Service (below)
+# No session affinity is needed: login tokens are stored in the database.
+# The single PostgreSQL pod is still a single point of failure.
+#
+# Status: applied in the lab, December 2026.
+
+replicas: 3
+
+headlessService: true                    # creates grafana-headless for the alerting gossip port 9094
+
+grafana.ini:
+  unified_alerting:
+    enabled: true
+    ha_peers: grafana-headless:9094
+    ha_listen_address: ${POD_IP}:9094
+    ha_advertise_address: ${POD_IP}:9094
+
+# Prefer one replica per worker node.
+topologySpreadConstraints:
+  - maxSkew: 1
+    topologyKey: kubernetes.io/hostname
+    whenUnsatisfiable: ScheduleAnyway
+    labelSelector:
+      matchLabels:
+        app.kubernetes.io/name: grafana
+        app.kubernetes.io/instance: grafana

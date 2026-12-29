@@ -1,0 +1,54 @@
+# Two broken objects on purpose, for troubleshooting practice. Chapter 11.
+#
+# Apply this against the WORKLOAD cluster, in the hg-day2 namespace
+# (created by nginx-rollout.yaml):
+#   kubectl apply -f troubleshooting.yaml
+#
+# 1. A pod whose image tag does not exist:
+#      kubectl -n hg-day2 get pod bad-image
+#      kubectl -n hg-day2 describe pod bad-image | tail -12
+#    The status goes from ErrImagePull to ImagePullBackOff. The Events section
+#    names the image and the registry's answer.
+#
+# 2. A claim that asks for a StorageClass that does not exist:
+#      kubectl -n hg-day2 get pvc no-such-class
+#      kubectl -n hg-day2 describe pvc no-such-class | tail -6
+#      kubectl get storageclass
+#    The claim stays Pending and the event says which class was not found.
+#
+#   kubectl -n hg-day2 get events --sort-by=.lastTimestamp | tail -10
+#   kubectl delete -f troubleshooting.yaml
+#
+# Status: applied in the lab, December 2026.
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: bad-image
+  namespace: hg-day2
+spec:
+  restartPolicy: Never
+  securityContext:
+    runAsNonRoot: true
+    seccompProfile: { type: RuntimeDefault }
+  containers:
+    - name: nginx
+      image: nginx/nginx-unprivileged:0.0.0-does-not-exist     # wrong on purpose
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities: { drop: ["ALL"] }
+      resources:
+        requests: { cpu: 10m, memory: 16Mi }
+        limits: { cpu: 100m, memory: 64Mi }
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: no-such-class
+  namespace: hg-day2
+spec:
+  accessModes: ["ReadWriteOnce"]
+  storageClassName: hg-does-not-exist    # wrong on purpose
+  resources:
+    requests:
+      storage: 1Gi

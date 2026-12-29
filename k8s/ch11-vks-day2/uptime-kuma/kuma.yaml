@@ -1,0 +1,89 @@
+# Uptime Kuma on VKS. Chapter 11.
+#
+# A new installation: one pod, one volume, one LoadBalancer Service. The first
+# visit in a browser asks which database to use (SQLite here) and creates the
+# admin account. Nothing sensitive is in this file.
+#
+# Apply against the WORKLOAD cluster (hg-vks-cl01), in this order:
+#   kubectl apply -f namespace-and-volume.yaml
+#   kubectl apply -f kuma.yaml
+#   kubectl -n hg-uptime-kuma get deploy,pods,svc,pvc
+#
+# Notes on the choices below:
+#   - one replica and strategy Recreate: Uptime Kuma is a single process on a
+#     SQLite database. Two copies must never share the volume. The price is a
+#     short outage whenever the pod restarts.
+#   - the image is pinned to a version. An update is a deliberate, separate step.
+#   - the Service is not called "uptime-kuma" and service links are off. A Service
+#     with that name injects an UPTIME_KUMA_PORT variable that stops the server.
+#   - the image runs as root and ping monitors need raw sockets, so the namespace
+#     is "baseline", not "restricted".
+#
+# Status: applied in the lab, December 2026. The pod was deleted once on purpose: Kubernetes
+# recreated it and the monitors and their history were still there.
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kuma
+  namespace: hg-uptime-kuma
+  labels:
+    app.kubernetes.io/name: kuma
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: kuma
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: kuma
+    spec:
+      enableServiceLinks: false
+      securityContext:
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: kuma
+          image: louislam/uptime-kuma:2.5.3      # CHANGE ME: a pinned version, never "latest"
+          ports:
+            - name: http
+              containerPort: 3001
+          startupProbe:                          # a large database can take a while on first start
+            httpGet: { path: /, port: http }
+            periodSeconds: 10
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: { path: /, port: http }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /, port: http }
+            periodSeconds: 30
+            failureThreshold: 5
+          resources:
+            requests: { cpu: 250m, memory: 512Mi }
+            limits: { memory: 1Gi }
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: kuma-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kuma-web
+  namespace: hg-uptime-kuma
+  labels:
+    app.kubernetes.io/name: kuma
+spec:
+  type: LoadBalancer
+  selector:
+    app.kubernetes.io/name: kuma
+  ports:
+    - name: http
+      port: 3001
+      targetPort: http

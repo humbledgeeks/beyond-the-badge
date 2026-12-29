@@ -1,0 +1,85 @@
+# Grafana on VKS. Chapter 11.
+#
+# Helm values for the grafana-community/grafana chart, version 15.7.0
+# (Grafana 13.4.1). Install against the WORKLOAD cluster (hg-vks-cl01).
+#
+# 1. Two Secrets first, in the hg-observability namespace:
+#      read -s -p "Grafana admin password: " GPW; echo
+#      kubectl -n hg-observability create secret generic grafana-admin \
+#        --from-literal=admin-user=admin --from-literal=admin-password="$GPW"; unset GPW
+#      kubectl -n hg-observability create secret generic grafana-secret-key \
+#        --from-literal=secret-key="$(openssl rand -base64 32)"
+#    (The database password comes from the hg-postgres-grafana Secret created
+#    for PostgreSQL. Grafana logs in as an ordinary database role, not as the
+#    database administrator.)
+# 2. Then:
+#      helm repo add grafana-community https://grafana-community.github.io/helm-charts
+#      helm install grafana grafana-community/grafana --version 15.7.0 \
+#        -n hg-observability -f values.yaml
+#
+# Status: applied in the lab, December 2026.
+
+replicas: 1                              # raised to 3 with values-ha.yaml
+
+admin:
+  existingSecret: grafana-admin          # read on first start only, when the database is empty
+  userKey: admin-user
+  passwordKey: admin-password
+
+# Secrets reach Grafana as environment variables. Nothing sensitive is in this file.
+envValueFrom:
+  GF_DATABASE_PASSWORD:
+    secretKeyRef:
+      name: hg-postgres-grafana
+      key: password
+  GF_SECURITY_SECRET_KEY:                # must be the same on every replica
+    secretKeyRef:
+      name: grafana-secret-key
+      key: secret-key
+
+grafana.ini:
+  server:
+    domain: grafana.humbledgeeks.com                 # CHANGE ME
+    root_url: https://grafana.humbledgeeks.com       # CHANGE ME: the URL people type, served by the reverse proxy
+  database:
+    type: postgres
+    host: hg-postgres.hg-observability.svc.cluster.local:5432
+    name: grafana
+    user: grafana                        # an ordinary role that owns only this database
+    ssl_mode: disable                    # traffic stays inside the cluster, limited by a network policy
+
+# All state lives in PostgreSQL, so the pods need no volume of their own.
+# That is also what lets several replicas run side by side.
+persistence:
+  enabled: false
+
+service:
+  type: LoadBalancer                     # an address from the NSX external block
+  port: 80
+  targetPort: 3000
+
+resources:
+  requests: { cpu: 250m, memory: 512Mi }
+  limits: { memory: 1Gi }
+
+# The Harvest dashboard importer expects a data source named exactly "prometheus".
+datasources:
+  datasources.yaml:
+    apiVersion: 1
+    datasources:
+      - name: prometheus
+        type: prometheus
+        access: proxy
+        url: http://prometheus-server.hg-observability.svc.cluster.local
+        isDefault: true
+        # Prometheus scrapes once a minute here. Grafana assumes 15 seconds unless
+        # told otherwise, and then sizes rate() windows too small to hold two
+        # samples, so CPU panels come back empty.
+        jsonData:
+          timeInterval: 1m
+
+rbac:
+  namespaced: true                       # no cluster-wide role: Grafana does not need one here
+
+testFramework:
+  enabled: false

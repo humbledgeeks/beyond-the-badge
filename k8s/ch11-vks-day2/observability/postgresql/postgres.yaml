@@ -1,0 +1,147 @@
+# PostgreSQL for the observability platform. Chapter 11.
+#
+# One PostgreSQL instance as a StatefulSet, with its data on a persistent
+# volume from the vSphere storage policy. Grafana keeps its dashboards, users
+# and settings in it. No operator, no replication: a persistent volume keeps
+# the data when the pod is replaced, but one pod is still one point of failure.
+#
+# Two accounts, on purpose:
+#   - a database administrator (the superuser the image creates), used only
+#     for administration, backup and restore
+#   - "grafana", an ordinary login role that owns the "grafana" database and
+#     nothing else. Grafana connects with this one.
+# The second account is created on first start by the script in the ConfigMap
+# below, the way the official image documents it (initialization scripts,
+# https://hub.docker.com/_/postgres).
+#
+# Apply this against the WORKLOAD cluster (hg-vks-cl01).
+#
+# 1. Create the namespace and the two Secrets first. Both passwords are
+#    generated and never shown or stored anywhere else:
+#      kubectl create namespace hg-observability
+#      kubectl -n hg-observability create secret generic hg-postgres-admin \
+#        --from-literal=POSTGRES_USER=hg_pgadmin \
+#        --from-literal=POSTGRES_DB=postgres \
+#        --from-literal=POSTGRES_PASSWORD="$(openssl rand -hex 24)"
+#      kubectl -n hg-observability create secret generic hg-postgres-grafana \
+#        --from-literal=username=grafana \
+#        --from-literal=database=grafana \
+#        --from-literal=password="$(openssl rand -hex 24)"
+# 2. Then:
+#      kubectl apply -f postgres.yaml
+#      kubectl -n hg-observability get pods,pvc
+#      kubectl -n hg-observability exec hg-postgres-0 -- psql -U hg_pgadmin -d postgres -c '\du'
+#
+# Status: applied in the lab, December 2026.
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hg-postgres-init
+  namespace: hg-observability
+data:
+  # Runs once, when the data directory is empty. It contains no password: the
+  # value comes from the environment and is handed to psql as a variable.
+  10-grafana-role.sh: |
+    #!/bin/sh
+    set -e
+    psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname postgres \
+         -v app_user="$APP_DB_USER" -v app_db="$APP_DB_NAME" -v app_pw="$APP_DB_PASSWORD" <<'EOSQL'
+    CREATE ROLE :"app_user" LOGIN PASSWORD :'app_pw' NOSUPERUSER NOCREATEDB NOCREATEROLE;
+    CREATE DATABASE :"app_db" OWNER :"app_user";
+    REVOKE ALL ON DATABASE :"app_db" FROM PUBLIC;
+    EOSQL
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hg-postgres
+  namespace: hg-observability
+  labels:
+    app.kubernetes.io/name: hg-postgres
+spec:
+  clusterIP: None                        # headless: a stable DNS name for the one pod, no load balancing
+  selector:
+    app.kubernetes.io/name: hg-postgres
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: 5432
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: hg-postgres
+  namespace: hg-observability
+  labels:
+    app.kubernetes.io/name: hg-postgres
+spec:
+  serviceName: hg-postgres
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: hg-postgres
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: hg-postgres
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999                   # the postgres user in the official image
+        runAsGroup: 999
+        fsGroup: 999                     # makes the volume writable for that user
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: postgres
+          image: postgres:18.7
+          envFrom:
+            - secretRef:
+                name: hg-postgres-admin  # POSTGRES_USER, POSTGRES_DB, POSTGRES_PASSWORD: the administrator
+          env:                           # the application account, read by the init script only
+            - name: APP_DB_USER
+              valueFrom: { secretKeyRef: { name: hg-postgres-grafana, key: username } }
+            - name: APP_DB_NAME
+              valueFrom: { secretKeyRef: { name: hg-postgres-grafana, key: database } }
+            - name: APP_DB_PASSWORD
+              valueFrom: { secretKeyRef: { name: hg-postgres-grafana, key: password } }
+          ports:
+            - name: postgres
+              containerPort: 5432
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: { drop: ["ALL"] }
+          readinessProbe:
+            exec:
+              command: ["sh", "-c", "pg_isready -h 127.0.0.1 -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\""]
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            exec:
+              command: ["sh", "-c", "pg_isready -h 127.0.0.1 -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\""]
+            initialDelaySeconds: 30
+            periodSeconds: 20
+            failureThreshold: 6
+          resources:
+            requests: { cpu: 250m, memory: 512Mi }
+            limits: { memory: 1Gi }
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql   # PostgreSQL 18 keeps its data in a versioned folder below this path
+            - name: init
+              mountPath: /docker-entrypoint-initdb.d
+              readOnly: true
+      volumes:
+        - name: init
+          configMap:
+            name: hg-postgres-init
+            defaultMode: 0555            # executable, so the image runs it as its own process
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        storageClassName: hg-nfs-a300    # CHANGE ME: a class from `kubectl get storageclass`
+        resources:
+          requests:
+            storage: 5Gi                 # expanded to 10Gi later by editing the claim, not this template

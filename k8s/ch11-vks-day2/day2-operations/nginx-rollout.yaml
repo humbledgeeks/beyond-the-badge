@@ -1,0 +1,79 @@
+# A temporary web Deployment for the rolling update and rollback exercise.
+# Chapter 11.
+#
+# Grafana is not used for this exercise on purpose: changing its version can
+# migrate its database schema, and that is not something to roll back for practice.
+#
+# Apply this against the WORKLOAD cluster (hg-vks-cl01):
+#   kubectl apply -f nginx-rollout.yaml
+#   kubectl -n hg-day2 get deploy,pods,svc
+#
+# The exercise:
+#   kubectl -n hg-day2 set image deployment/hg-web nginx=nginx/nginx-unprivileged:1.30.9-alpine-slim
+#   kubectl -n hg-day2 rollout status deployment/hg-web
+#   kubectl -n hg-day2 rollout history deployment/hg-web
+#   kubectl -n hg-day2 rollout undo deployment/hg-web
+#
+# Remove everything afterwards:
+#   kubectl delete namespace hg-day2
+#
+# Status: applied in the lab, December 2026.
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hg-day2
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hg-web
+  namespace: hg-day2
+  labels: { app: hg-web }
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1                        # one extra pod at a time
+      maxUnavailable: 0                  # never fewer than three ready pods
+  selector:
+    matchLabels: { app: hg-web }
+  template:
+    metadata:
+      labels: { app: hg-web }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: nginx
+          image: nginx/nginx-unprivileged:1.30.8-alpine-slim   # the older of two adjacent tags. 8080, UID 101
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:                # a new pod receives traffic only after this passes
+            httpGet: { path: /, port: http }
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /, port: http }
+            periodSeconds: 20
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: { drop: ["ALL"] }
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 200m, memory: 128Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hg-web
+  namespace: hg-day2
+spec:
+  type: LoadBalancer
+  selector: { app: hg-web }
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

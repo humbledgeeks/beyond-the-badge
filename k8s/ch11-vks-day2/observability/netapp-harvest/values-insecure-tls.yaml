@@ -1,0 +1,24 @@
+# Stopgap overlay: Harvest without certificate verification. Chapter 11.
+#
+# Use this only while the array still presents a certificate that cannot be
+# verified (expired, or without a subject alternative name). Harvest then
+# encrypts the connection but does not check who is on the other end.
+#
+#   helm install harvest oci://ghcr.io/netapp/charts/harvest --version 26.11.0 \
+#     -n hg-observability -f values.yaml -f values-insecure-tls.yaml \
+#     --set harvestConfig.Pollers.aff-a300.addr=<cluster management address>
+#
+# Going back to verification later is a helm upgrade without this file.
+#
+# Status: never applied in the lab. The array's certificate was replaced with a
+# verifiable one, so this fallback was not needed.
+
+harvestConfig:
+  Pollers:
+    aff-a300:
+      use_insecure_tls: true
+      ca_cert: null                        # removes the key set in values.yaml
+
+poller:
+  extraVolumes: []
+  extraVolumeMounts: []

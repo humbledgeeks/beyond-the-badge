@@ -5,7 +5,7 @@ The manifests, Helm values and application code used in the Kubernetes chapters 
 | Folder | Chapter | What it holds |
 |---|---|---|
 | `ch10-supervisor-vks/` | 10: Deploying Supervisor and VKS on VCF 9.1.2 | The VKS cluster definition and a platform smoke test |
-| `ch11-apps/` | 11: VKS Day 2 Operations and Real-World Workloads | Planned |
+| `ch11-vks-day2/` | 11: VKS Day 2 Operations and Real-World Workloads | A small cluster with KubeDOOM, PostgreSQL, Helm values for Grafana, Prometheus and NetApp Harvest, Uptime Kuma, Day 2 exercises |
 | `ch12-harbor/` | 12: Deploying Harbor in the HumbledGeeks Solutions Lab | Planned |
 
 ## Before you use them

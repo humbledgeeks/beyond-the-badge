@@ -1,0 +1,78 @@
+# One-off import of the dashboards that ship with Harvest into Grafana. Chapter 11.
+#
+# Apply this against the WORKLOAD cluster.
+#
+# 1. In Grafana: Administration > Users and access > Service accounts. Create a
+#    service account with the Editor role and add a token.
+# 2. Put the token in a temporary Secret (typed, not stored in a file):
+#      read -s -p "Grafana token: " GTOK; echo
+#      kubectl -n hg-observability create secret generic harvest-grafana-token \
+#        --from-literal=token="$GTOK"; unset GTOK
+# 3. Run the import and read its output:
+#      kubectl apply -f import-dashboards-job.yaml
+#      kubectl -n hg-observability logs -f job/harvest-import-dashboards
+# 4. Clean up. The token is not needed again:
+#      kubectl -n hg-observability delete job harvest-import-dashboards
+#      kubectl -n hg-observability delete secret harvest-grafana-token
+#    and delete the token (or the whole service account) in Grafana.
+#
+# Only the ONTAP dashboards are imported. The importer talks to Grafana inside
+# the cluster, not through the reverse proxy, because it does not follow redirects.
+#
+# Status: applied in the lab, December 2026.
+
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: harvest-import-dashboards
+  namespace: hg-observability
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 3600
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: import
+          image: ghcr.io/netapp/harvest:26.11.0-1
+          workingDir: /opt/harvest
+          command: ["/busybox/sh", "-c"]
+          args:
+            - |
+              # The importer asks "save API key for later use? [Y/n]" and takes an
+              # empty answer as yes. The answer here is n: the token stays in the
+              # Secret and is never written into the Harvest configuration.
+              echo n | bin/harvest grafana import --addr "$GRAFANA_URL" --token "$GRAFANA_TOKEN" \
+                --config /opt/harvest/harvest.yml --datasource prometheus \
+                --directory grafana/dashboards/cmode --serverfolder "NetApp AFF A300" &&
+              echo n | bin/harvest grafana import --addr "$GRAFANA_URL" --token "$GRAFANA_TOKEN" \
+                --config /opt/harvest/harvest.yml --datasource prometheus \
+                --directory grafana/dashboards/cmode-details --serverfolder "NetApp AFF A300 Details"
+          env:
+            - name: GRAFANA_URL
+              value: http://grafana.hg-observability.svc.cluster.local
+            - name: GRAFANA_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: harvest-grafana-token
+                  key: token
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: { drop: ["ALL"] }
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 512Mi }
+          volumeMounts:
+            - name: harvest-config
+              mountPath: /opt/harvest/harvest.yml
+              subPath: harvest.yml
+      volumes:
+        - name: harvest-config
+          configMap:
+            name: harvest-config           # created by the Harvest chart (fullnameOverride: harvest)

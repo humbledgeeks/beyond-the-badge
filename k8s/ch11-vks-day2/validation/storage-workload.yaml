@@ -1,0 +1,74 @@
+# A small, controlled storage workload. Chapter 11.
+#
+# Purpose: put a few minutes of visible I/O on the NFS datastore so the
+# Harvest dashboards have something to show. It writes and reads 1 GiB five
+# times with a pause in between, then stops. It is not a benchmark.
+#
+# Apply this against the WORKLOAD cluster (hg-vks-cl01):
+#   kubectl apply -f storage-workload.yaml
+#   kubectl -n hg-storage-test logs -f storage-workload
+#
+# Remove it afterwards (this also deletes the volume):
+#   kubectl delete namespace hg-storage-test
+#
+# Status: not applied in the lab. The exercise was left out of the chapter.
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hg-storage-test
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: storage-workload
+  namespace: hg-storage-test
+spec:
+  accessModes: ["ReadWriteOnce"]
+  storageClassName: hg-nfs-a300          # CHANGE ME: a class from `kubectl get storageclass`
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: storage-workload
+  namespace: hg-storage-test
+spec:
+  restartPolicy: Never
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 65534
+    runAsGroup: 65534
+    fsGroup: 65534
+    seccompProfile: { type: RuntimeDefault }
+  containers:
+    - name: io
+      image: busybox:1.37.0
+      command:
+        - sh
+        - -c
+        - |
+          for i in 1 2 3 4 5; do
+            echo "pass $i: write 1 GiB"
+            dd if=/dev/urandom of=/data/testfile bs=1M count=1024 conv=fsync 2>&1 | tail -1
+            echo "pass $i: read 1 GiB"
+            dd if=/data/testfile of=/dev/null bs=1M 2>&1 | tail -1
+            rm -f /data/testfile
+            sleep 30
+          done
+          echo "done"
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities: { drop: ["ALL"] }
+      resources:
+        requests: { cpu: 100m, memory: 64Mi }
+        limits: { memory: 256Mi }
+      volumeMounts:
+        - name: data
+          mountPath: /data
+  volumes:
+    - name: data
+      persistentVolumeClaim:
+        claimName: storage-workload

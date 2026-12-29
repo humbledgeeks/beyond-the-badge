@@ -1,0 +1,27 @@
+# Namespace and volume for Uptime Kuma. Chapter 11. See kuma.yaml for the order.
+#
+# The volume is a virtual disk from the vSphere storage policy. Inside the pod
+# it is a local ext4 file system, which is what SQLite needs. (Uptime Kuma does
+# not support its data directory on an NFS mount. The datastore behind this
+# volume is NFS, but the pod never sees NFS.)
+#
+# Status: applied in the lab, December 2026.
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hg-uptime-kuma
+  labels:
+    pod-security.kubernetes.io/enforce: baseline
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: kuma-data
+  namespace: hg-uptime-kuma
+spec:
+  accessModes: ["ReadWriteOnce"]
+  storageClassName: hg-nfs-a300          # CHANGE ME: a class from `kubectl get storageclass`
+  resources:
+    requests:
+      storage: 10Gi

@@ -1,0 +1,57 @@
+# hg-vks-doom: a small VKS cluster for KubeDOOM. Chapter 11.
+#
+# It exists for two things: to run KubeDOOM away from the cluster that carries
+# real workloads, and to practise cluster lifecycle (create, scale, update,
+# delete) on something that can be thrown away. In the lab it was created,
+# scaled from two workers to three and updated from 1.35 to 1.36. I kept it.
+#
+# Apply this against the SUPERVISOR, in the vSphere Namespace context:
+#   kubectl apply -f hg-vks-doom.yaml
+#   kubectl get cluster,machine
+#
+# Replace the values marked CHANGE ME with what your own Supervisor reports
+# (see the Chapter 10 file ../../ch10-supervisor-vks/cluster/hg-vks-cl01.yaml).
+#
+# Delete it when you are done:
+#   kubectl delete cluster hg-vks-doom
+#
+# Status: applied in the lab, December 2026. The worker count below was raised from 2 to 3
+# and the version moved one minor release during the exercises; edit both to
+# what your own Supervisor offers.
+
+apiVersion: cluster.x-k8s.io/v1beta2
+kind: Cluster
+metadata:
+  name: hg-vks-doom
+  namespace: hg-vks-lab            # the same vSphere Namespace as hg-vks-cl01
+spec:
+  clusterNetwork:
+    # Cluster-internal networks. They can repeat the ranges used by hg-vks-cl01
+    # because they never leave the cluster.
+    pods:
+      cidrBlocks: ["172.28.0.0/16"]
+    services:
+      cidrBlocks: ["172.29.0.0/16"]
+    serviceDomain: cluster.local
+  topology:
+    classRef:
+      name: builtin-generic-v3.7.0           # CHANGE ME: `kubectl get clusterclass -A`
+      namespace: vmware-system-vks-public
+    version: v1.35.11---vmware.7-vkr.1       # CHANGE ME: NAME from `kubectl get kr`
+    controlPlane:
+      replicas: 1                            # one node is enough for a small demo cluster
+    workers:
+      machineDeployments:
+        - class: node-pool
+          name: np-doom
+          replicas: 2                        # WORKERS. Raised to 3 in the scaling exercise
+    variables:
+      - name: vmClass                        # every node, control plane and workers
+        value: best-effort-medium            # 2 vCPU, 8 GB
+      - name: storageClass
+        value: hg-nfs-a300                   # CHANGE ME: `kubectl get storageclass`
+      - name: volumes
+        value:
+          - name: containerd
+            mountPath: /var/lib/containerd
+            capacity: 40Gi
